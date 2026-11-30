@@ -4865,5 +4865,1734 @@
       "evaluation": "🔴 일일 권장 대사량(500~600 kcal) 100 kcal 초과 달성 & 야간 완전 휴식 (699 kcal / 8.29km / 117분 / 가중 평균 104 BPM 초저심박)",
       "notes": "수요일 3분할 힐링 산책 (오전 24분 131 kcal + 점심 24분 136 kcal + 퇴근길 저녁 70분 432 kcal / 일일 총합 1시간 57분 23초, 8.29km, 699 kcal, 고도 34m). 하루 세 번에 나누어 총 8.3km를 걸었음에도 전 구간 가중 평균 심박수를 104 BPM(Effort 3 Easy)의 경이로운 초저심박으로 통제함. 일일 권장 대사량(500~600 kcal)을 100 kcal 초과 달성하였으며, 누적 300km를 넘어 307.72km로 안착. 관절 보호와 이뇨제(스피로노락톤) 요산(7.81) 농축 방어를 위해 귀가 후 미온수 1.0L 이상 보충 및 완전 휴식 필수."
     }
+  },
+  {
+    "date": "2026-11-12",
+    "day_of_week": "Thu",
+    "time_of_day": "점심/오후",
+    "workout_type": "야외 걷기 (Outdoor Walk)",
+    "routine": "목요일 점심 힐 클라임 산책 루틴",
+    "sessions": [
+      {
+        "session_id": 1,
+        "workout_type": "걷기 (Walking)",
+        "name": "1차 목요일 점심 힐 클라임 산책",
+        "time_range": "11:17 ~ 12:23 PM",
+        "duration_str": "1:05:55",
+        "duration_seconds": 3955,
+        "distance_km": 4.95,
+        "active_kcal": 309,
+        "total_kcal": 427,
+        "elevation_gain_m": 98,
+        "avg_speed_kmh": 4.51,
+        "avg_pace": "13'19\"",
+        "avg_heart_rate_bpm": 110,
+        "max_heart_rate_bpm": 137,
+        "effort": "4 Moderate",
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "12:23",
+            "avg_pace": "12'23\"",
+            "speed_kmh": 4.8,
+            "heart_rate_bpm": 111
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "11:39",
+            "avg_pace": "11'39\"",
+            "speed_kmh": 5.1,
+            "heart_rate_bpm": 113
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "15:22",
+            "avg_pace": "15'22\"",
+            "speed_kmh": 3.9,
+            "heart_rate_bpm": 107
+          },
+          {
+            "split": 4,
+            "distance_km": 1.0,
+            "time": "10:57",
+            "avg_pace": "10'57\"",
+            "speed_kmh": 5.5,
+            "heart_rate_bpm": 108
+          },
+          {
+            "split": 5,
+            "distance_km": 0.95,
+            "time": "15:09",
+            "avg_pace": "15'55\"",
+            "speed_kmh": 3.8,
+            "heart_rate_bpm": 110
+          }
+        ],
+        "notes": "목요일 점심 힐 클라임 산책. 1시간 5분 55초 동안 4.95km와 98m의 가파른 언덕 고도를 주파하며 427 kcal(활동 309 kcal) 소각. 4구간 10'57\"/km(시속 5.5 km/h)의 10분대 파워워킹을 포함해 98m 언덕을 오르면서도 전 구간 평균 심박수를 110 BPM(최고 137 BPM, Effort 4 Moderate)의 완벽한 Zone 2로 방어함."
+      }
+    ],
+    "daily_summary": {
+      "total_duration_str": "1:05:55",
+      "total_duration_seconds": 3955,
+      "total_distance_km": 4.95,
+      "total_active_kcal": 309,
+      "total_kcal": 427,
+      "total_elevation_gain_m": 98,
+      "avg_heart_rate_bpm": 110,
+      "evaluation": "🟢 목요일 점심 힐 산책 완충 (427 kcal / 4.95km / 98m 고도 / 110 BPM Zone 2)",
+      "notes": "목요일 점심 힐 클라임 산책 (1시간 6분, 4.95km, 427 kcal, 고도 98m, 평균 심박 110 BPM). 98m의 힐 고도를 주파하며 하체 둔근과 대퇴근을 강력하게 자극하고 점심 식후 혈당 스파이크를 완벽 차단함. 심박수 110 BPM의 안정된 Zone 2 유지."
+    }
+  },
+  {
+    "date": "2026-11-13",
+    "day_of_week": "Fri",
+    "time_of_day": "오후/저녁",
+    "workout_type": "복합 유산소 (걷기 + 자전거)",
+    "routine": "금요일 오후 산책 + 퇴근길 자전거 루틴",
+    "sessions": [
+      {
+        "session_id": 1,
+        "workout_type": "걷기 (Walking)",
+        "name": "1차 금요일 오후 힐링 산책",
+        "time_range": "16:00 ~ 16:27 PM",
+        "location": "서울특별시",
+        "duration_str": "0:26:37",
+        "duration_seconds": 1597,
+        "distance_km": 1.84,
+        "active_kcal": 116,
+        "total_kcal": 163,
+        "elevation_gain_m": 0,
+        "avg_speed_kmh": 4.15,
+        "avg_pace": "14'24\"",
+        "avg_heart_rate_bpm": 99,
+        "max_heart_rate_bpm": 111,
+        "effort": "3 Easy",
+        "weather": {
+          "temp_c": 15,
+          "humidity_pct": 64,
+          "air_quality": 78
+        },
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "11:32",
+            "avg_pace": "11'32\"",
+            "speed_kmh": 5.2,
+            "heart_rate_bpm": 100
+          },
+          {
+            "split": 2,
+            "distance_km": 0.84,
+            "time": "15:02",
+            "avg_pace": "17'43\"",
+            "speed_kmh": 3.4,
+            "heart_rate_bpm": 98
+          }
+        ],
+        "notes": "서울특별시 일대에서 진행된 금요일 오후 27분 힐링 산책. 1.84km를 14'24\"/km 페이스로 걸으며 163 kcal(활동 116 kcal) 소각. 평균 심박수 99 BPM(최고 111 BPM, Effort 3 Easy)의 완전한 저심박으로 관절과 심혈관 부담 없이 오후 대사를 부드럽게 가동."
+      },
+      {
+        "session_id": 2,
+        "workout_type": "자전거 (Cycling)",
+        "name": "2차 금요일 퇴근길 야외 자전거 라이딩",
+        "time_range": "18:36 ~ 19:18 PM",
+        "location": "서울특별시",
+        "duration_str": "0:24:54",
+        "duration_seconds": 1494,
+        "distance_km": 3.08,
+        "active_kcal": 64,
+        "total_kcal": 102,
+        "elevation_gain_m": 11,
+        "avg_speed_kmh": 7.4,
+        "avg_heart_rate_bpm": 116,
+        "max_heart_rate_bpm": 125,
+        "effort": "3 Easy",
+        "weather": {
+          "temp_c": 12,
+          "humidity_pct": 76,
+          "air_quality": 80
+        },
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.54,
+            "time": "12:46",
+            "speed_kmh": 7.2,
+            "heart_rate_bpm": 116
+          },
+          {
+            "split": 2,
+            "distance_km": 1.54,
+            "time": "12:08",
+            "speed_kmh": 4.9,
+            "heart_rate_bpm": 116
+          }
+        ],
+        "notes": "퇴근길 25분간 진행된 3.08km 야외 자전거 라이딩. 시속 7.4 km/h와 11m 상승 고도로 102 kcal(활동 64 kcal) 소각. 평균 심박수 116 BPM의 안정적인 Zone 2를 유지하며 하체 무부하 페달링으로 주간 피로를 리프레시 완료."
+      }
+    ],
+    "daily_summary": {
+      "total_duration_str": "0:51:31",
+      "total_duration_seconds": 3091,
+      "total_distance_km": 4.92,
+      "total_active_kcal": 180,
+      "total_kcal": 265,
+      "total_elevation_gain_m": 11,
+      "avg_heart_rate_bpm": 107,
+      "evaluation": "🟢 금요일 분할 복합 유산소 완충 (총 52분 / 4.92km / 265 kcal / 가중 평균 107 BPM Zone 2)",
+      "notes": "금요일 오후 힐링 산책(27분, 1.84km, 163 kcal, 99 BPM) + 퇴근길 야외 자전거(25분, 3.08km, 102 kcal, 116 BPM / 일일 총합 51분 31초, 4.92km, 265 kcal, 고도 11m). 1차 오후 산책에서 99 BPM 초저심박으로 신진대사를 가동하고, 2차 퇴근길 자전거로 관절 충격 없이 하체 유산소 및 심폐를 116 BPM으로 자극함. 하루 전체 가중 평균 107 BPM의 완벽한 Zone 2 순항 완료."
+    }
+  },
+  {
+    "date": "2026-11-15",
+    "day_of_week": "Sun",
+    "time_of_day": "오후/낮",
+    "workout_type": "야외 걷기 (Outdoor Walk)",
+    "routine": "일요일 힐 클라임 롱 산책 루틴",
+    "sessions": [
+      {
+        "session_id": 1,
+        "workout_type": "걷기 (Walking)",
+        "name": "1차 일요일 힐 클라임 롱 산책",
+        "time_range": "14:00 ~ 15:15 PM",
+        "duration_str": "1:14:13",
+        "duration_seconds": 4453,
+        "distance_km": 5.62,
+        "active_kcal": 363,
+        "total_kcal": 496,
+        "elevation_gain_m": 127,
+        "avg_speed_kmh": 4.54,
+        "avg_pace": "13'12\"",
+        "avg_heart_rate_bpm": 116,
+        "max_heart_rate_bpm": 141,
+        "effort": "5 Moderate",
+        "weather": {
+          "temp_c": 15,
+          "humidity_pct": 55,
+          "air_quality": 59
+        },
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "11:53",
+            "avg_pace": "11'53\"",
+            "speed_kmh": 5.0,
+            "heart_rate_bpm": 118
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "13:03",
+            "avg_pace": "13'03\"",
+            "speed_kmh": 4.6,
+            "heart_rate_bpm": 122
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "13:37",
+            "avg_pace": "13'37\"",
+            "speed_kmh": 4.4,
+            "heart_rate_bpm": 112
+          },
+          {
+            "split": 4,
+            "distance_km": 1.0,
+            "time": "16:06",
+            "avg_pace": "16'06\"",
+            "speed_kmh": 3.7,
+            "heart_rate_bpm": 110
+          },
+          {
+            "split": 5,
+            "distance_km": 1.0,
+            "time": "11:56",
+            "avg_pace": "11'56\"",
+            "speed_kmh": 5.0,
+            "heart_rate_bpm": 120
+          },
+          {
+            "split": 6,
+            "distance_km": 0.62,
+            "time": "07:38",
+            "avg_pace": "12'19\"",
+            "speed_kmh": 4.9,
+            "heart_rate_bpm": 116
+          }
+        ],
+        "notes": "일요일 74분 힐 클라임 롱 산책. 5.62km와 127m의 가파른 언덕 고도를 주파하며 496 kcal(활동 363 kcal) 소각. 127m라는 상당한 고도 상승에도 불구하고 평균 심박수 116 BPM(최고 141 BPM, Effort 5 Moderate)으로 완벽한 Zone 2를 유지하며 하체 대퇴근과 둔근에 깊은 유산소 자극을 전달함."
+      }
+    ],
+    "daily_summary": {
+      "total_duration_str": "1:14:13",
+      "total_duration_seconds": 4453,
+      "total_distance_km": 5.62,
+      "total_active_kcal": 363,
+      "total_kcal": 496,
+      "total_elevation_gain_m": 127,
+      "avg_heart_rate_bpm": 116,
+      "evaluation": "🟢 일요일 힐 클라임 산책 완충 (496 kcal / 5.62km / 127m 고도 / 116 BPM Zone 2)",
+      "notes": "일요일 힐 클라임 롱 산책 (1시간 14분, 5.62km, 496 kcal, 고도 127m, 평균 심박 116 BPM). 주말 일일 권장 대사량(500 kcal 내외)을 단일 세션으로 완벽히 충족하며 127m의 언덕 고도를 주파. 하체 근력과 심폐 유산소를 동시에 잡은 고효율 세션."
+    }
+  },
+  {
+    "date": "2026-11-16",
+    "day_of_week": "Mon",
+    "time_of_day": "새벽/아침/저녁",
+    "workout_type": "야외 걷기 (Outdoor Walk 2회)",
+    "routine": "월요일 모닝 힐 산책 + 퇴근길 저녁 산책 루틴",
+    "sessions": [
+      {
+        "session_id": 1,
+        "workout_type": "걷기 (Walking)",
+        "name": "1차 월요일 모닝 힐 클라임 산책",
+        "time_range": "05:57 ~ 07:17 AM",
+        "duration_str": "1:19:38",
+        "duration_seconds": 4778,
+        "distance_km": 6.26,
+        "active_kcal": 374,
+        "total_kcal": 517,
+        "elevation_gain_m": 110,
+        "avg_speed_kmh": 4.72,
+        "avg_pace": "12'43\"",
+        "avg_heart_rate_bpm": 113,
+        "max_heart_rate_bpm": 140,
+        "effort": "4 Moderate",
+        "weather": {
+          "temp_c": 9,
+          "humidity_pct": 88,
+          "air_quality": 82
+        },
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "13:06",
+            "avg_pace": "13'06\"",
+            "speed_kmh": 4.6,
+            "heart_rate_bpm": 118
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "12:39",
+            "avg_pace": "12'39\"",
+            "speed_kmh": 4.7,
+            "heart_rate_bpm": 116
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "12:21",
+            "avg_pace": "12'21\"",
+            "speed_kmh": 4.9,
+            "heart_rate_bpm": 118
+          },
+          {
+            "split": 4,
+            "distance_km": 1.0,
+            "time": "12:10",
+            "avg_pace": "12'10\"",
+            "speed_kmh": 4.9,
+            "heart_rate_bpm": 110
+          },
+          {
+            "split": 5,
+            "distance_km": 1.0,
+            "time": "12:13",
+            "avg_pace": "12'13\"",
+            "speed_kmh": 4.9,
+            "heart_rate_bpm": 110
+          },
+          {
+            "split": 6,
+            "distance_km": 1.26,
+            "time": "17:09",
+            "avg_pace": "13'37\"",
+            "speed_kmh": 4.4,
+            "heart_rate_bpm": 108
+          }
+        ],
+        "notes": "월요일 새벽 80분 힐 클라임 산책. 6.26km와 110m의 언덕 고도를 12'43\"/km 페이스로 주파하며 517 kcal(활동 374 kcal) 소각. 110m 상승 고도에도 불구하고 2~5구간 12분대 안정적 파워워킹과 평균 113 BPM(최고 140 BPM, Effort 4 Moderate)의 완벽한 Zone 2를 유지하며 한 주를 여는 월요일 모닝 대사를 강력하게 가동."
+      },
+      {
+        "session_id": 2,
+        "workout_type": "걷기 (Walking)",
+        "name": "2차 월요일 퇴근길 저녁 힐링 산책",
+        "time_range": "18:25 ~ 19:24 PM",
+        "duration_str": "0:58:41",
+        "duration_seconds": 3521,
+        "distance_km": 4.51,
+        "active_kcal": 265,
+        "total_kcal": 370,
+        "elevation_gain_m": 7,
+        "avg_speed_kmh": 4.61,
+        "avg_pace": "12'59\"",
+        "avg_heart_rate_bpm": 115,
+        "max_heart_rate_bpm": 126,
+        "effort": "4 Moderate",
+        "weather": {
+          "temp_c": 13,
+          "humidity_pct": 78,
+          "air_quality": 80
+        },
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "12:23",
+            "avg_pace": "12'23\"",
+            "speed_kmh": 4.8,
+            "heart_rate_bpm": 113
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "12:02",
+            "avg_pace": "12'02\"",
+            "speed_kmh": 5.0,
+            "heart_rate_bpm": 120
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "12:17",
+            "avg_pace": "12'17\"",
+            "speed_kmh": 4.9,
+            "heart_rate_bpm": 116
+          },
+          {
+            "split": 4,
+            "distance_km": 1.0,
+            "time": "14:32",
+            "avg_pace": "14'32\"",
+            "speed_kmh": 4.1,
+            "heart_rate_bpm": 112
+          },
+          {
+            "split": 5,
+            "distance_km": 0.51,
+            "time": "07:23",
+            "avg_pace": "14'14\"",
+            "speed_kmh": 4.1,
+            "heart_rate_bpm": 112
+          }
+        ],
+        "notes": "퇴근길 59분간 4.51km를 완주한 저녁 힐링 산책. 평균 12'59\"/km 페이스와 평균 심박수 115 BPM(최고 126 BPM, Effort 4 Moderate)으로 370 kcal(활동 265 kcal) 소각. 1~3구간 12분대 초반 쾌속 순항으로 하루 업무 피로를 해소하고 전 구간 안정적 Zone 2 유지."
+      }
+    ],
+    "daily_summary": {
+      "total_duration_str": "2:18:19",
+      "total_duration_seconds": 8299,
+      "total_distance_km": 10.77,
+      "total_active_kcal": 639,
+      "total_kcal": 887,
+      "total_elevation_gain_m": 117,
+      "avg_heart_rate_bpm": 114,
+      "evaluation": "🔴 월요일 분할 10.77km 완주 & 일일 권장 대사량 대폭 초과 달성 (887 kcal / 10.77km / 117m 고도 / 114 BPM 완벽 Zone 2)",
+      "notes": "월요일 분할 힐링 산책 (모닝 힐 산책 80분 517 kcal + 퇴근길 저녁 산책 59분 370 kcal / 일일 총합 2시간 18분 19초, 10.77km, 887 kcal, 고도 117m). 아침 110m 언덕 코스(6.26km)에 이어 퇴근길 4.51km를 추가하여 하루 총 10.77km를 주파. 전 구간 가중 평균 심박수를 114 BPM(Effort 4 Moderate)의 완벽한 Zone 2로 방어하며 887 kcal를 소각함. 누적 330km를 넘어 333.98km로 도약. 관절 보호와 이뇨제(스피로노락톤) 요산(7.81) 농축 방어를 위해 귀가 후 미온수 1.0L 이상 보충 및 야간 완전 휴식 필수."
+    }
+  },
+  {
+    "date": "2026-11-17",
+    "day_of_week": "Tue",
+    "time_of_day": "새벽/아침",
+    "workout_type": "야외 걷기 (Outdoor Walk)",
+    "routine": "화요일 모닝 웜업 산책 루틴",
+    "sessions": [
+      {
+        "session_id": 1,
+        "workout_type": "걷기 (Walking)",
+        "name": "1차 화요일 모닝 웜업 산책",
+        "time_range": "06:12 ~ 06:54 AM",
+        "duration_str": "0:42:19",
+        "duration_seconds": 2539,
+        "distance_km": 2.79,
+        "active_kcal": 183,
+        "total_kcal": 258,
+        "elevation_gain_m": 19,
+        "avg_speed_kmh": 3.96,
+        "avg_pace": "15'09\"",
+        "avg_heart_rate_bpm": 99,
+        "max_heart_rate_bpm": 109,
+        "effort": "3 Easy",
+        "weather": {
+          "temp_c": 9,
+          "humidity_pct": 83,
+          "air_quality": 47
+        },
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "15:22",
+            "avg_pace": "15'22\"",
+            "speed_kmh": 3.9,
+            "heart_rate_bpm": 99
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "14:40",
+            "avg_pace": "14'40\"",
+            "speed_kmh": 4.1,
+            "heart_rate_bpm": 101
+          },
+          {
+            "split": 3,
+            "distance_km": 0.79,
+            "time": "12:02",
+            "avg_pace": "15'10\"",
+            "speed_kmh": 3.9,
+            "heart_rate_bpm": 97
+          }
+        ],
+        "notes": "화요일 새벽 42분 웜업 산책. 2.79km를 15'09\"/km의 편안한 페이스로 걸으며 258 kcal(활동 183 kcal, 고도 19m) 소각. 평균 심박수 99 BPM(최고 109 BPM, Effort 3 Easy)의 완전한 초저심박 Zone 1/2로 심혈관계 부담 없이 화요일 아침 신진대사를 부드럽게 가동."
+      }
+    ],
+    "daily_summary": {
+      "total_duration_str": "0:42:19",
+      "total_duration_seconds": 2539,
+      "total_distance_km": 2.79,
+      "total_active_kcal": 183,
+      "total_kcal": 258,
+      "total_elevation_gain_m": 19,
+      "avg_heart_rate_bpm": 99,
+      "evaluation": "🟢 화요일 모닝 웜업 산책 1차 완충 (42분 / 2.79km / 258 kcal / 99 BPM 초저심박)",
+      "notes": "화요일 모닝 웜업 산책 (42분, 2.79km, 258 kcal, 고도 19m, 평균 심박 99 BPM). 평균 심박수 99 BPM의 초저심박으로 신체 관절 및 심혈관에 스트레스 없이 258 kcal를 부드럽게 소각하고 아침 혈액 순환을 활성화함."
+    }
+  },
+  {
+    "date": "2026-11-18",
+    "day_of_week": "Wed",
+    "time_of_day": "새벽/아침",
+    "workout_type": "야외 걷기 (Outdoor Walk)",
+    "routine": "수요일 모닝 힐 클라임 산책 루틴",
+    "sessions": [
+      {
+        "session_id": 1,
+        "workout_type": "걷기 (Walking)",
+        "name": "1차 수요일 모닝 힐 클라임 산책",
+        "time_range": "05:50 ~ 07:11 AM",
+        "duration_str": "1:20:53",
+        "duration_seconds": 4853,
+        "distance_km": 6.25,
+        "active_kcal": 391,
+        "total_kcal": 536,
+        "elevation_gain_m": 115,
+        "avg_speed_kmh": 4.64,
+        "avg_pace": "12'56\"",
+        "avg_heart_rate_bpm": 110,
+        "max_heart_rate_bpm": 134,
+        "effort": "3 Easy",
+        "weather": {
+          "temp_c": 5,
+          "humidity_pct": 85,
+          "air_quality": 49
+        },
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "13:18",
+            "avg_pace": "13'18\"",
+            "speed_kmh": 4.5,
+            "heart_rate_bpm": 112
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "12:14",
+            "avg_pace": "12'14\"",
+            "speed_kmh": 4.9,
+            "heart_rate_bpm": 114
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "11:57",
+            "avg_pace": "11'57\"",
+            "speed_kmh": 5.0,
+            "heart_rate_bpm": 113
+          },
+          {
+            "split": 4,
+            "distance_km": 1.0,
+            "time": "13:18",
+            "avg_pace": "13'18\"",
+            "speed_kmh": 4.5,
+            "heart_rate_bpm": 103
+          },
+          {
+            "split": 5,
+            "distance_km": 1.0,
+            "time": "13:16",
+            "avg_pace": "13'16\"",
+            "speed_kmh": 4.5,
+            "heart_rate_bpm": 106
+          },
+          {
+            "split": 6,
+            "distance_km": 1.25,
+            "time": "16:50",
+            "avg_pace": "13'28\"",
+            "speed_kmh": 4.5,
+            "heart_rate_bpm": 111
+          }
+        ],
+        "notes": "수요일 새벽 5°C 찬 공기 속 81분간 6.25km와 115m 오르막 언덕 코스를 정복한 모닝 힐 클라임 산책. 일일 총 536 kcal(활동 391 kcal) 소각. 115m 언덕 상승에도 3구간 11분 57초 쾌속 파워워킹과 평균 110 BPM(최고 134 BPM, Effort 3 Easy)의 완벽한 Zone 2를 유지하며 심폐와 하체 대퇴근을 강력하게 가동."
+      }
+    ],
+    "daily_summary": {
+      "total_duration_str": "1:20:53",
+      "total_duration_seconds": 4853,
+      "total_distance_km": 6.25,
+      "total_active_kcal": 391,
+      "total_kcal": 536,
+      "total_elevation_gain_m": 115,
+      "avg_heart_rate_bpm": 110,
+      "evaluation": "🟢 수요일 모닝 힐 클라임 산책 권장 대사량 완충 (81분 / 6.25km / 115m 고도 / 536 kcal / 110 BPM Zone 2)",
+      "notes": "수요일 모닝 힐 클라임 산책 (1시간 20분 53초, 6.25km, 536 kcal, 고도 115m, 평균 심박 110 BPM). 단 한 번의 아침 세션으로 일일 권장 대사량(500~600 kcal)을 536 kcal로 완벽히 완충하고 115m 오르막을 평균 110 BPM의 철저한 Zone 2로 정복."
+    }
+  },
+  {
+    "date": "2026-11-19",
+    "day_of_week": "Thu",
+    "time_of_day": "새벽/아침/오후/저녁",
+    "workout_type": "야외 걷기 (Outdoor Walk 3회)",
+    "routine": "목요일 3단 분할 14.46km 마라톤급 산책 루틴 (아침+오후+저녁)",
+    "sessions": [
+      {
+        "session_id": 1,
+        "workout_type": "걷기 (Walking)",
+        "name": "1차 목요일 영하권 모닝 힐 클라임 산책",
+        "time_range": "06:03 ~ 07:20 AM",
+        "duration_str": "1:17:29",
+        "duration_seconds": 4649,
+        "distance_km": 5.98,
+        "active_kcal": 409,
+        "total_kcal": 547,
+        "elevation_gain_m": 112,
+        "avg_speed_kmh": 4.63,
+        "avg_pace": "12'57\"",
+        "avg_heart_rate_bpm": 109,
+        "max_heart_rate_bpm": 138,
+        "effort": "4 Moderate",
+        "weather": {
+          "temp_c": -1,
+          "humidity_pct": 65,
+          "air_quality": 53
+        },
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "13:20",
+            "avg_pace": "13'20\"",
+            "speed_kmh": 4.5,
+            "heart_rate_bpm": 113
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "12:40",
+            "avg_pace": "12'40\"",
+            "speed_kmh": 4.7,
+            "heart_rate_bpm": 114
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "11:55",
+            "avg_pace": "11'55\"",
+            "speed_kmh": 5.0,
+            "heart_rate_bpm": 111
+          },
+          {
+            "split": 4,
+            "distance_km": 1.0,
+            "time": "13:28",
+            "avg_pace": "13'28\"",
+            "speed_kmh": 4.5,
+            "heart_rate_bpm": 103
+          },
+          {
+            "split": 5,
+            "distance_km": 1.0,
+            "time": "13:01",
+            "avg_pace": "13'01\"",
+            "speed_kmh": 4.6,
+            "heart_rate_bpm": 108
+          },
+          {
+            "split": 6,
+            "distance_km": 0.98,
+            "time": "13:05",
+            "avg_pace": "13'21\"",
+            "speed_kmh": 4.5,
+            "heart_rate_bpm": 105
+          }
+        ],
+        "notes": "목요일 새벽 영하 1°C 추위 속에서 77분간 5.98km와 112m 언덕 코스를 완주한 모닝 힐 클라임 산책. 영하권 기온 대사로 활동 칼로리가 409 kcal(총 547 kcal)까지 급상승했으며, 3구간 11분 55초 쾌속 파워워킹을 포함해 전 구간 평균 심박수 109 BPM(최고 138 BPM, Effort 4 Moderate)의 완벽한 Zone 2 심폐 안정성을 입증."
+      },
+      {
+        "session_id": 2,
+        "workout_type": "걷기 (Walking)",
+        "name": "2차 목요일 오후 리커버리 힐링 산책",
+        "time_range": "13:47 ~ 15:10 PM",
+        "duration_str": "1:22:59",
+        "duration_seconds": 4979,
+        "distance_km": 5.02,
+        "active_kcal": 302,
+        "total_kcal": 451,
+        "elevation_gain_m": 21,
+        "avg_speed_kmh": 3.63,
+        "avg_pace": "16'31\"",
+        "avg_heart_rate_bpm": 102,
+        "max_heart_rate_bpm": 127,
+        "effort": "Easy (미입력)",
+        "weather": {
+          "temp_c": 4
+        },
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "15:33",
+            "avg_pace": "15'33\"",
+            "speed_kmh": 3.9,
+            "heart_rate_bpm": 101
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "13:00",
+            "avg_pace": "13'00\"",
+            "speed_kmh": 4.6,
+            "heart_rate_bpm": 107
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "13:00",
+            "avg_pace": "13'00\"",
+            "speed_kmh": 4.6,
+            "heart_rate_bpm": 109
+          },
+          {
+            "split": 4,
+            "distance_km": 1.0,
+            "time": "27:53",
+            "avg_pace": "27'53\"",
+            "speed_kmh": 2.2,
+            "heart_rate_bpm": 97
+          },
+          {
+            "split": 5,
+            "distance_km": 1.0,
+            "time": "13:05",
+            "avg_pace": "13'05\"",
+            "speed_kmh": 4.6,
+            "heart_rate_bpm": 103
+          },
+          {
+            "split": 6,
+            "distance_km": 0.02,
+            "time": "0:28",
+            "avg_pace": "23'20\"",
+            "speed_kmh": 2.6,
+            "heart_rate_bpm": 102
+          }
+        ],
+        "notes": "오후 4°C 기온 속에서 83분간 5.02km를 걸은 2차 리커버리 힐링 산책. 4구간 잠시 휴식/대기(27분 53초, 97 BPM)를 섞어가며 평균 심박수 102 BPM(최고 127 BPM)의 극도로 편안한 저심박으로 451 kcal(활동 302 kcal) 추가 소각. 오전 세션(5.98km)과 합산해 하루 정확히 11.00 km 및 998 kcal 완성 및 누적 350km 공식 돌파!"
+      },
+      {
+        "session_id": 3,
+        "workout_type": "걷기 (Walking)",
+        "name": "3차 목요일 밤 영도(0°C) 저녁 쿨다운 산책",
+        "time_range": "19:32 ~ 20:20 PM",
+        "duration_str": "0:47:48",
+        "duration_seconds": 2868,
+        "distance_km": 3.46,
+        "active_kcal": 244,
+        "total_kcal": 329,
+        "elevation_gain_m": 8,
+        "avg_speed_kmh": 4.34,
+        "avg_pace": "13'49\"",
+        "avg_heart_rate_bpm": 112,
+        "max_heart_rate_bpm": 136,
+        "effort": "4 Moderate",
+        "weather": {
+          "temp_c": 0
+        },
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "12:48",
+            "avg_pace": "12'48\"",
+            "speed_kmh": 4.7,
+            "heart_rate_bpm": 116
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "13:00",
+            "avg_pace": "13'00\"",
+            "speed_kmh": 4.6,
+            "heart_rate_bpm": 116
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "14:06",
+            "avg_pace": "14'06\"",
+            "speed_kmh": 4.3,
+            "heart_rate_bpm": 108
+          },
+          {
+            "split": 4,
+            "distance_km": 0.46,
+            "time": "07:52",
+            "avg_pace": "17'03\"",
+            "speed_kmh": 3.5,
+            "heart_rate_bpm": 108
+          }
+        ],
+        "notes": "목요일 밤 0°C 추위 속에서 48분간 3.46km를 추가 완주한 3차 저녁 쿨다운 산책. 평균 13'49\"/km 페이스와 평균 심박수 112 BPM(최고 136 BPM, Effort 4 Moderate)으로 329 kcal(활동 244 kcal) 소각. 이로써 하루 총 14.46 km, 1,327 kcal 소각 및 대망의 누적 30,000 kcal(30,088 kcal)와 통산 110세션·300스플릿을 동시에 돌파!"
+      }
+    ],
+    "daily_summary": {
+      "total_duration_str": "3:28:16",
+      "total_duration_seconds": 12496,
+      "total_distance_km": 14.46,
+      "total_active_kcal": 955,
+      "total_kcal": 1327,
+      "total_elevation_gain_m": 141,
+      "avg_heart_rate_bpm": 107,
+      "evaluation": "🔴 목요일 3단 분할 14.46km & 1,327 kcal 대기록 완주 (🏆 누적 30,000 kcal 돌파 · 야간 수분/휴식 절대 필수)",
+      "notes": "목요일 3단 분할 대장정 (영하 1°C 아침 5.98km 547kcal + 오후 5.02km 451kcal + 밤 0°C 저녁 3.46km 329kcal / 일일 총합 3시간 28분 16초, 14.46km, 1,327 kcal, 고도 141m, 가중 평균 심박 107 BPM). 하루 14.46km를 107 BPM의 초안정 Zone 2로 주파하며 누적 30,088 kcal(30,000 kcal 돌파!), 357.48km, 110세션, 300스플릿 달성. 3시간 반 한파 보행 후이므로 귀가 즉시 미온수·메밀차·캐모마일 1.0L 이상 보충 및 온찜질·완전 휴식 필수(내일 금요일은 가벼운 리커버리 권고)."
+    }
+  },
+  {
+    "date": "2026-11-20",
+    "day_of_week": "Fri",
+    "time_of_day": "새벽/아침/오후",
+    "workout_type": "야외 걷기 (Outdoor Walk 2회)",
+    "routine": "금요일 한파 모닝 쾌속 힐 산책 + 점심 식후 혈당컷 산책 루틴",
+    "sessions": [
+      {
+        "session_id": 1,
+        "workout_type": "걷기 (Walking)",
+        "name": "1차 금요일 영하 3°C 모닝 쾌속 힐 클라임 산책",
+        "time_range": "05:57 ~ 07:16 AM",
+        "duration_str": "1:19:22",
+        "duration_seconds": 4762,
+        "distance_km": 6.31,
+        "active_kcal": 402,
+        "total_kcal": 544,
+        "elevation_gain_m": 119,
+        "avg_speed_kmh": 4.77,
+        "avg_pace": "12'34\"",
+        "avg_heart_rate_bpm": 109,
+        "max_heart_rate_bpm": 140,
+        "effort": "4 Moderate",
+        "weather": {
+          "temp_c": -3
+        },
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "11:45",
+            "avg_pace": "11'45\"",
+            "speed_kmh": 5.1,
+            "heart_rate_bpm": 115
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "12:04",
+            "avg_pace": "12'04\"",
+            "speed_kmh": 5.0,
+            "heart_rate_bpm": 114
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "12:07",
+            "avg_pace": "12'07\"",
+            "speed_kmh": 5.0,
+            "heart_rate_bpm": 113
+          },
+          {
+            "split": 4,
+            "distance_km": 1.0,
+            "time": "12:19",
+            "avg_pace": "12'19\"",
+            "speed_kmh": 4.9,
+            "heart_rate_bpm": 104
+          },
+          {
+            "split": 5,
+            "distance_km": 1.0,
+            "time": "12:27",
+            "avg_pace": "12'27\"",
+            "speed_kmh": 4.8,
+            "heart_rate_bpm": 108
+          },
+          {
+            "split": 6,
+            "distance_km": 1.31,
+            "time": "18:40",
+            "avg_pace": "14'15\"",
+            "speed_kmh": 4.2,
+            "heart_rate_bpm": 102
+          }
+        ],
+        "notes": "전날 14.46km 대장정에도 피로 없이 금요일 새벽 영하 3°C(-3°C) 강추위 속에서 79분간 6.31km와 119m 언덕을 12'34\"/km(시속 4.77km/h)의 쾌속 파워워킹으로 주파한 세션. 1~5구간 모두 11분대 후반~12분대 초반의 맹렬한 스피드를 유지하면서도 평균 심박수는 단 109 BPM(최고 140 BPM, Effort 4 Moderate)에 머무른 경이로운 심폐 회복력을 발휘. 544 kcal(활동 402 kcal) 소각 및 누적 360km 돌파(363.79km)."
+      },
+      {
+        "session_id": 2,
+        "workout_type": "걷기 (Walking)",
+        "name": "2차 금요일 오후 식후 혈당컷 산책",
+        "time_range": "12:48 ~ 13:35 PM",
+        "duration_str": "0:46:42",
+        "duration_seconds": 2802,
+        "distance_km": 3.11,
+        "active_kcal": 194,
+        "total_kcal": 278,
+        "elevation_gain_m": 60,
+        "avg_speed_kmh": 4.0,
+        "avg_pace": "15'01\"",
+        "avg_heart_rate_bpm": 107,
+        "max_heart_rate_bpm": 121,
+        "effort": "3 Easy",
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "11:42",
+            "avg_pace": "11'42\"",
+            "speed_kmh": 5.1,
+            "heart_rate_bpm": 110
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "21:09",
+            "avg_pace": "21'09\"",
+            "speed_kmh": 2.8,
+            "heart_rate_bpm": 104
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "12:04",
+            "avg_pace": "12'04\"",
+            "speed_kmh": 5.0,
+            "heart_rate_bpm": 108
+          },
+          {
+            "split": 4,
+            "distance_km": 0.11,
+            "time": "01:42",
+            "avg_pace": "15'13\"",
+            "speed_kmh": 3.9,
+            "heart_rate_bpm": 112
+          }
+        ],
+        "notes": "금요일 점심 이후 47분간 3.11km(고도 60m)를 소화한 오후 식후 혈당컷 산책. 1구간(11'42\")과 3구간(12'04\")의 경쾌한 파워워킹을 섞으면서도 평균 심박수 107 BPM(최고 121 BPM, Effort 3 Easy)의 완벽한 안정성을 유지하며 278 kcal(활동 194 kcal)를 추가 소각. 식후 혈당 스파이크 및 중성지방(186) 억제를 완벽히 지원."
+      }
+    ],
+    "daily_summary": {
+      "total_duration_str": "2:06:04",
+      "total_duration_seconds": 7564,
+      "total_distance_km": 9.42,
+      "total_active_kcal": 596,
+      "total_kcal": 822,
+      "total_elevation_gain_m": 179,
+      "avg_heart_rate_bpm": 108,
+      "evaluation": "🔴 금요일 분할 9.42km · 179m 고도 & 822 kcal 초고대사량 완충 (저녁 완전 휴식 권고)",
+      "notes": "금요일 분할 산책 (영하 3°C 모닝 힐 산책 79분 544 kcal + 점심 식후 산책 47분 278 kcal / 일일 총합 2시간 06분 04초, 9.42km, 822 kcal, 고도 179m, 가중 평균 심박 108 BPM). 이틀 연속 막대한 유산소 볼륨(목요일 14.46km + 금요일 9.42km = 이틀간 23.88km)을 소화하고 822 kcal를 완충했으므로, 관절 보호와 회복을 위해 오늘 밤에는 완전 휴식 및 수분 보충 필수."
+    }
+  },
+  {
+    "date": "2026-11-22",
+    "day_of_week": "Sun",
+    "time_of_day": "오후",
+    "workout_type": "야외 걷기 (Outdoor Walk)",
+    "routine": "일요일 오후 청정 햇살 힐 클라임 롱 산책 루틴",
+    "sessions": [
+      {
+        "session_id": 1,
+        "workout_type": "걷기 (Walking)",
+        "name": "1차 일요일 오후 힐 클라임 롱 산책",
+        "time_range": "오후 (1시간 48분)",
+        "duration_str": "1:48:16",
+        "duration_seconds": 6496,
+        "distance_km": 6.3,
+        "active_kcal": 423,
+        "total_kcal": 616,
+        "elevation_gain_m": 108,
+        "avg_speed_kmh": 3.49,
+        "avg_pace": "17'11\"",
+        "avg_heart_rate_bpm": 109,
+        "max_heart_rate_bpm": 142,
+        "effort": "5 Moderate",
+        "weather": {
+          "temp_c": 2,
+          "humidity_pct": 45,
+          "air_quality": 37
+        },
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "12:14",
+            "avg_pace": "12'14\"",
+            "speed_kmh": 4.9,
+            "heart_rate_bpm": 111
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "22:43",
+            "avg_pace": "22'43\"",
+            "speed_kmh": 2.6,
+            "heart_rate_bpm": 102
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "11:25",
+            "avg_pace": "11'25\"",
+            "speed_kmh": 5.3,
+            "heart_rate_bpm": 113
+          },
+          {
+            "split": 4,
+            "distance_km": 1.0,
+            "time": "14:35",
+            "avg_pace": "14'35\"",
+            "speed_kmh": 4.1,
+            "heart_rate_bpm": 116
+          },
+          {
+            "split": 5,
+            "distance_km": 1.0,
+            "time": "20:01",
+            "avg_pace": "20'01\"",
+            "speed_kmh": 3.0,
+            "heart_rate_bpm": 111
+          },
+          {
+            "split": 6,
+            "distance_km": 1.3,
+            "time": "27:18",
+            "avg_pace": "21'00\"",
+            "speed_kmh": 2.9,
+            "heart_rate_bpm": 103
+          }
+        ],
+        "notes": "토요일 하루 완벽한 관절 휴식 후, 일요일 오후 2°C 청정 날씨(공기질 37) 속에서 1시간 48분 16초간 6.30km와 고도 108m를 완주한 힐 클라임 롱 산책. 중간중간 여유 있는 호흡 조절과 3구간 11분 25초(시속 5.3km)의 파워워킹을 교차하며 총 616 kcal(활동 423 kcal)를 소각함. 평균 심박수 109 BPM(최고 142 BPM, Effort 5 Moderate)의 탄탄한 Zone 2 심폐 안정성을 입증하며 누적 370km(373.20km)와 누적 31,000kcal(31,526kcal)를 동시 돌파!"
+      }
+    ],
+    "daily_summary": {
+      "total_duration_str": "1:48:16",
+      "total_duration_seconds": 6496,
+      "total_distance_km": 6.3,
+      "total_active_kcal": 423,
+      "total_kcal": 616,
+      "total_elevation_gain_m": 108,
+      "avg_heart_rate_bpm": 109,
+      "evaluation": "🟢 일요일 오후 힐 클라임 롱 산책 일일 권장 대사량 초과 완충 (108분 / 6.30km / 108m 고도 / 616 kcal / 370km & 31,000 kcal 돌파)",
+      "notes": "일요일 오후 힐 클라임 롱 산책 (1시간 48분 16초, 6.30km, 616 kcal, 고도 108m, 평균 109 BPM). 토요일 휴식 후 최상의 회복 컨디션으로 단번에 616 kcal를 소각하고 누적 373.20km(370km 돌파) 및 31,526kcal(31,000kcal 돌파) 달성. 일요일 밤 취침 전 캐모마일/메밀차/미온수 보충 후 숙면 권고."
+    }
+  },
+  {
+    "date": "2026-11-23",
+    "day_of_week": "Mon",
+    "time_of_day": "새벽/아침/저녁",
+    "workout_type": "야외 걷기 (Outdoor Walk 2회)",
+    "routine": "월요일 모닝 힐 산책 + 저녁 식후 초저심박 힐링 산책 루틴",
+    "sessions": [
+      {
+        "session_id": 1,
+        "workout_type": "걷기 (Walking)",
+        "name": "1차 월요일 모닝 힐 클라임 산책",
+        "time_range": "05:47 ~ 07:11 AM",
+        "duration_str": "1:23:31",
+        "duration_seconds": 5011,
+        "distance_km": 6.19,
+        "active_kcal": 390,
+        "total_kcal": 539,
+        "elevation_gain_m": 117,
+        "avg_speed_kmh": 4.45,
+        "avg_pace": "13'28\"",
+        "avg_heart_rate_bpm": 109,
+        "max_heart_rate_bpm": 136,
+        "effort": "4 Moderate",
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "13:39",
+            "avg_pace": "13'39\"",
+            "speed_kmh": 4.4,
+            "heart_rate_bpm": 108
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "11:46",
+            "avg_pace": "11'46\"",
+            "speed_kmh": 5.1,
+            "heart_rate_bpm": 115
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "12:56",
+            "avg_pace": "12'56\"",
+            "speed_kmh": 4.6,
+            "heart_rate_bpm": 112
+          },
+          {
+            "split": 4,
+            "distance_km": 1.0,
+            "time": "14:09",
+            "avg_pace": "14'09\"",
+            "speed_kmh": 4.2,
+            "heart_rate_bpm": 104
+          },
+          {
+            "split": 5,
+            "distance_km": 1.0,
+            "time": "12:53",
+            "avg_pace": "12'53\"",
+            "speed_kmh": 4.7,
+            "heart_rate_bpm": 109
+          },
+          {
+            "split": 6,
+            "distance_km": 1.19,
+            "time": "18:08",
+            "avg_pace": "15'14\"",
+            "speed_kmh": 3.9,
+            "heart_rate_bpm": 106
+          }
+        ],
+        "notes": "새로운 한 주를 여는 월요일 새벽 84분 모닝 힐 클라임 산책. 6.19km와 고도 117m를 13'28\"/km 페이스로 주파하며 539 kcal(활동 390 kcal) 소각. 2구간 11분 46초(시속 5.1km) 쾌속 파워워킹을 포함해 4회 연속 힐 클라임 평균 심박수 109 BPM(최고 136 BPM, Effort 4 Moderate)의 완벽한 Zone 2 심폐 안정성을 입증. 누적 열량 32,065 kcal(32,000 kcal 돌파!) 및 누적 거리 379.39 km(380km 목전) 달성."
+      },
+      {
+        "session_id": 2,
+        "workout_type": "걷기 (Walking)",
+        "name": "2차 월요일 저녁 초저심박 식후 쿨다운 산책",
+        "time_range": "19:54 ~ 20:42 PM",
+        "duration_str": "0:47:09",
+        "duration_seconds": 2829,
+        "distance_km": 3.43,
+        "active_kcal": 220,
+        "total_kcal": 305,
+        "elevation_gain_m": 5,
+        "avg_speed_kmh": 4.36,
+        "avg_pace": "13'44\"",
+        "avg_heart_rate_bpm": 103,
+        "max_heart_rate_bpm": 113,
+        "effort": "3 Easy",
+        "weather": {
+          "temp_c": 9,
+          "humidity_pct": 86,
+          "air_quality": 48
+        },
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "14:08",
+            "avg_pace": "14'08\"",
+            "speed_kmh": 4.2,
+            "heart_rate_bpm": 102
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "12:42",
+            "avg_pace": "12'42\"",
+            "speed_kmh": 4.7,
+            "heart_rate_bpm": 102
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "13:07",
+            "avg_pace": "13'07\"",
+            "speed_kmh": 4.6,
+            "heart_rate_bpm": 105
+          },
+          {
+            "split": 4,
+            "distance_km": 0.43,
+            "time": "07:09",
+            "avg_pace": "16'24\"",
+            "speed_kmh": 3.7,
+            "heart_rate_bpm": 103
+          }
+        ],
+        "notes": "월요일 밤 9°C 선선한 날씨 속에서 47분간 3.43km 평지(고도 5m)를 걸은 2차 저녁 식후 산책. 2구간 12분 42초의 경쾌한 페이스에도 심박수가 단 102 BPM에 머물렀으며, 전 구간 평균 심박 103 BPM(최고 113 BPM, Effort 3 Easy)의 완벽한 초저심박으로 305 kcal(활동 220 kcal)를 추가 소각. 누적 이동 거리 382.82 km로 대망의 380km 마일스톤 공식 돌파!"
+      }
+    ],
+    "daily_summary": {
+      "total_duration_str": "2:10:40",
+      "total_duration_seconds": 7840,
+      "total_distance_km": 9.62,
+      "total_active_kcal": 610,
+      "total_kcal": 844,
+      "total_elevation_gain_m": 122,
+      "avg_heart_rate_bpm": 107,
+      "evaluation": "🔴 월요일 분할 9.62km & 844 kcal 완충 (107 BPM 초안정 · 🎉 누적 380km 돌파)",
+      "notes": "월요일 분할 산책 (모닝 힐 산책 84분 539 kcal + 저녁 초저심박 식후 산책 47분 305 kcal / 일일 총합 2시간 10분 40초, 9.62km, 844 kcal, 고도 122m, 가중 평균 심박 107 BPM). 밤 시간에도 103 BPM(최고 113 BPM)으로 부드럽게 식후 혈당·중성지방을 정리하고 누적 382.82km(380km 돌파) 및 32,370kcal 달성. 취침 전 캐모마일/미온수 보충 후 완전 휴식."
+    }
+  },
+  {
+    "date": "2026-11-24",
+    "day_of_week": "Tue",
+    "time_of_day": "새벽/아침/오후",
+    "workout_type": "야외 걷기 (Outdoor Walk 2회)",
+    "routine": "화요일 모닝 평지 집중 산책 + 오후 99 BPM 초저심박 힐링 산책 루틴",
+    "sessions": [
+      {
+        "session_id": 1,
+        "workout_type": "걷기 (Walking)",
+        "name": "1차 화요일 모닝 평지 집중 산책",
+        "time_range": "05:58 ~ 07:21 AM",
+        "duration_str": "1:22:18",
+        "duration_seconds": 4938,
+        "distance_km": 6.22,
+        "active_kcal": 355,
+        "total_kcal": 502,
+        "elevation_gain_m": 31,
+        "avg_speed_kmh": 4.53,
+        "avg_pace": "13'13\"",
+        "avg_heart_rate_bpm": 107,
+        "max_heart_rate_bpm": 135,
+        "effort": "4 Moderate",
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "12:44",
+            "avg_pace": "12'44\"",
+            "speed_kmh": 4.7,
+            "heart_rate_bpm": 104
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "13:20",
+            "avg_pace": "13'20\"",
+            "speed_kmh": 4.5,
+            "heart_rate_bpm": 104
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "11:55",
+            "avg_pace": "11'55\"",
+            "speed_kmh": 5.0,
+            "heart_rate_bpm": 110
+          },
+          {
+            "split": 4,
+            "distance_km": 1.0,
+            "time": "14:36",
+            "avg_pace": "14'36\"",
+            "speed_kmh": 4.1,
+            "heart_rate_bpm": 109
+          },
+          {
+            "split": 5,
+            "distance_km": 1.0,
+            "time": "14:19",
+            "avg_pace": "14'19\"",
+            "speed_kmh": 4.2,
+            "heart_rate_bpm": 110
+          },
+          {
+            "split": 6,
+            "distance_km": 1.22,
+            "time": "15:24",
+            "avg_pace": "12'37\"",
+            "speed_kmh": 4.8,
+            "heart_rate_bpm": 105
+          }
+        ],
+        "notes": "전날 언덕(117m) 후 주간 배분에 맞춰 무릎 관절 부담 없는 평지 위주(고도 31m) 코스로 82분간 6.22km를 주파한 화요일 모닝 산책. 평균 13'13\"/km(시속 4.53km/h)의 경쾌한 속도(3구간 11'55\", 피니시 구간 12'37\")로 일일 권장 대사량인 502 kcal(활동 355 kcal)를 정밀 완충하면서도 평균 심박수는 단 107 BPM(최고 135 BPM, Effort 4 Moderate)에 머무른 모범적 평지 Zone 2 세션."
+      },
+      {
+        "session_id": 2,
+        "workout_type": "걷기 (Walking)",
+        "name": "2차 화요일 오후 99 BPM 초저심박 평지 산책",
+        "time_range": "14:47 ~ 15:50 PM",
+        "duration_str": "1:03:24",
+        "duration_seconds": 3804,
+        "distance_km": 3.97,
+        "active_kcal": 261,
+        "total_kcal": 374,
+        "elevation_gain_m": 27,
+        "avg_speed_kmh": 3.76,
+        "avg_pace": "15'57\"",
+        "avg_heart_rate_bpm": 99,
+        "max_heart_rate_bpm": 129,
+        "effort": "3 Easy",
+        "weather": {
+          "temp_c": 1,
+          "humidity_pct": 41,
+          "air_quality": 43
+        },
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "12:16",
+            "avg_pace": "12'16\"",
+            "speed_kmh": 4.9,
+            "heart_rate_bpm": 102
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "17:04",
+            "avg_pace": "17'04\"",
+            "speed_kmh": 3.5,
+            "heart_rate_bpm": 98
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "19:44",
+            "avg_pace": "19'44\"",
+            "speed_kmh": 3.0,
+            "heart_rate_bpm": 94
+          },
+          {
+            "split": 4,
+            "distance_km": 0.97,
+            "time": "13:44",
+            "avg_pace": "14'05\"",
+            "speed_kmh": 4.3,
+            "heart_rate_bpm": 103
+          }
+        ],
+        "notes": "화요일 오후 1°C 선선하고 건조한(습도 41%) 날씨 속에서 63분간 3.97km 평지(고도 27m)를 걸은 2차 리커버리 산책. 1구간 12분 16초(시속 4.9km) 쾌속 출발에도 심박수가 단 102 BPM에 그쳤으며, 2~3구간은 94~98 BPM의 초저심박 평온 상태를 유지하며 총 374 kcal(활동 261 kcal)를 소각함. 누적 390km(393.01km) 및 누적 33,000kcal(33,246kcal) 동시 돌파!"
+      }
+    ],
+    "daily_summary": {
+      "total_duration_str": "2:25:42",
+      "total_duration_seconds": 8742,
+      "total_distance_km": 10.19,
+      "total_active_kcal": 616,
+      "total_kcal": 876,
+      "total_elevation_gain_m": 58,
+      "avg_heart_rate_bpm": 104,
+      "evaluation": "🔴 화요일 평지 분할 10.19km & 876 kcal 완충 (104 BPM 초안정 · 🏆 390km & 33,000 kcal 동시 돌파)",
+      "notes": "화요일 평지 분할 산책 (모닝 평지 82분 502 kcal + 오후 99 BPM 평지 63분 374 kcal / 일일 총합 2시간 25분 42초, 10.19km, 876 kcal, 고도 58m, 가중 평균 심박 104 BPM). 평지 위주 코스로 관절을 철저히 보호하면서도 하루 10.19km를 돌파하고 누적 393.01km(390km 돌파) 및 33,246kcal(33,000kcal 돌파) 달성. 건조한 환경(습도 41%)에서 2.5시간 보행했으므로 저녁은 휴식 및 메밀차/캐모마일/미온수 1.0L 이상 보충 필수."
+    }
+  },
+  {
+    "date": "2026-11-25",
+    "day_of_week": "Wed",
+    "time_of_day": "오후",
+    "workout_type": "야외 걷기 (Outdoor Walk)",
+    "routine": "수요일 오후 힐 클라임 6.85km 집중 산책 루틴",
+    "sessions": [
+      {
+        "session_id": 1,
+        "workout_type": "걷기 (Walking)",
+        "name": "수요일 오후 힐 클라임 산책",
+        "time_range": "12:54 ~ 14:35 PM",
+        "duration_str": "1:41:12",
+        "duration_seconds": 6072,
+        "distance_km": 6.85,
+        "active_kcal": 527,
+        "total_kcal": 708,
+        "elevation_gain_m": 196,
+        "avg_speed_kmh": 4.06,
+        "avg_pace": "14'45\"",
+        "avg_heart_rate_bpm": 113,
+        "max_heart_rate_bpm": 140,
+        "effort": "4 Moderate",
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "15:33",
+            "avg_pace": "15'33\"",
+            "speed_kmh": 3.9,
+            "heart_rate_bpm": 114
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "12:49",
+            "avg_pace": "12'49\"",
+            "speed_kmh": 4.7,
+            "heart_rate_bpm": 119
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "13:29",
+            "avg_pace": "13'29\"",
+            "speed_kmh": 4.4,
+            "heart_rate_bpm": 109
+          },
+          {
+            "split": 4,
+            "distance_km": 1.0,
+            "time": "12:35",
+            "avg_pace": "12'35\"",
+            "speed_kmh": 4.8,
+            "heart_rate_bpm": 115
+          },
+          {
+            "split": 5,
+            "distance_km": 1.0,
+            "time": "12:54",
+            "avg_pace": "12'54\"",
+            "speed_kmh": 4.7,
+            "heart_rate_bpm": 112
+          },
+          {
+            "split": 6,
+            "distance_km": 1.85,
+            "time": "33:52",
+            "avg_pace": "18'18\"",
+            "speed_kmh": 3.3,
+            "heart_rate_bpm": null
+          }
+        ],
+        "notes": "수요일 오후 1시간 41분 12초간 6.85km(상승 고도 196m)를 평균 심박수 113 BPM(최고 140 BPM, Effort 4 Moderate)으로 완주한 힐 클라임 산책. 2·4·5구간을 12분대 중후반(시속 4.7~4.8km)으로 주파하며 활동 527 kcal / 총 708 kcal를 소모함. 누적 이동 거리 399.86 km로 400km 돌파까지 단 0.14km 남김."
+      }
+    ],
+    "daily_summary": {
+      "total_duration_str": "1:41:12",
+      "total_duration_seconds": 6072,
+      "total_distance_km": 6.85,
+      "total_active_kcal": 527,
+      "total_kcal": 708,
+      "total_elevation_gain_m": 196,
+      "avg_heart_rate_bpm": 113,
+      "evaluation": "🟢 수요일 오후 힐 클라임 6.85km · 196m 고도 · 708 kcal 적정 완충 (주간 언덕 2/2회 도달 · 누적 399.86 km)",
+      "notes": "수요일 오후 1시간 41분 12초간 6.85km(상승고도 196m)를 평균 심박수 113 BPM(최고 140 BPM, Effort 4 Moderate)으로 완주한 고효율 힐 클라임 세션. 2·4·5구간을 12분대 중후반(시속 4.7~4.8km)으로 탄력 있게 주파하며 총 708 kcal(활동 527 kcal)를 소모했고, 누적 이동 거리 399.86 km(400km까지 단 0.14 km!), 누적 열량 33,954 kcal에 도달함. 금주 언덕(100m↑) 상한 2/2회(월 117m + 수 196m)를 충족했으므로 남은 주간(목~일)은 평지 걷기·자전거 및 휴식 위주 배분과 운동 직후 미온수 300~500ml 즉시 보충 권장."
+    }
+  },
+  {
+    "date": "2026-11-26",
+    "day_of_week": "Thu",
+    "time_of_day": "새벽/아침/오후",
+    "workout_type": "야외 걷기 + 슬로우러닝 1km (Walk 2회 & Slow Run)",
+    "routine": "목요일 모닝 걷기·슬로우러닝(6.26km) + 점심 식후 산책(4.39km) 분할 10.65km 루틴",
+    "sessions": [
+      {
+        "session_id": 1,
+        "workout_type": "걷기 (Walking)",
+        "name": "1차 목요일 모닝 걷기 & 중간 1km 슬로우러닝",
+        "time_range": "05:41 ~ 06:54 AM",
+        "duration_str": "1:13:13",
+        "duration_seconds": 4393,
+        "distance_km": 6.26,
+        "active_kcal": 442,
+        "total_kcal": 573,
+        "elevation_gain_m": 117,
+        "avg_speed_kmh": 5.13,
+        "avg_pace": "11'42\"",
+        "avg_heart_rate_bpm": 119,
+        "max_heart_rate_bpm": 160,
+        "effort": "6 Moderate",
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "11:52",
+            "avg_pace": "11'52\"",
+            "speed_kmh": 5.1,
+            "heart_rate_bpm": 111
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "12:06",
+            "avg_pace": "12'06\"",
+            "speed_kmh": 5.0,
+            "heart_rate_bpm": 116
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "11:55",
+            "avg_pace": "11'55\"",
+            "speed_kmh": 5.0,
+            "heart_rate_bpm": 112
+          },
+          {
+            "split": 4,
+            "distance_km": 1.0,
+            "time": "12:19",
+            "avg_pace": "12'19\"",
+            "speed_kmh": 4.9,
+            "heart_rate_bpm": 108
+          },
+          {
+            "split": 5,
+            "distance_km": 1.0,
+            "time": "06:48",
+            "avg_pace": "6'48\"",
+            "speed_kmh": 8.8,
+            "heart_rate_bpm": 145
+          },
+          {
+            "split": 6,
+            "distance_km": 1.26,
+            "time": "18:13",
+            "avg_pace": "14'27\"",
+            "speed_kmh": 4.1,
+            "heart_rate_bpm": null
+          }
+        ],
+        "notes": "새벽 05:41~06:54 AM 73분간 6.26km(상승고도 117m)를 완주하며 5구간(1.0km)에 6'48\"/km(시속 8.8km, 평균 145 BPM / 최고 160 BPM) 슬로우 러닝 자극을 결합한 세션. 앞선 1~4구간은 11~12분 초반대(108~116 BPM)로 안정 유지 후, 슬로우 러닝 1km로 심폐·혈당 자극을 높이고 6구간(1.26km, 18:13) 쿨다운 보행으로 마무리함. 누적 406.12km(400km 돌파!) 및 누적 34,527kcal(34,000kcal 돌파!) 동시 달성."
+      },
+      {
+        "session_id": 2,
+        "workout_type": "걷기 (Walking)",
+        "name": "2차 목요일 오후 식후 힐·평지 혼합 산책",
+        "time_range": "12:06 ~ 13:14 PM",
+        "duration_str": "1:07:39",
+        "duration_seconds": 4059,
+        "distance_km": 4.39,
+        "active_kcal": 301,
+        "total_kcal": 422,
+        "elevation_gain_m": 78,
+        "avg_speed_kmh": 3.89,
+        "avg_pace": "15'25\"",
+        "avg_heart_rate_bpm": 114,
+        "max_heart_rate_bpm": 138,
+        "effort": "4 Moderate",
+        "weather": {
+          "humidity_pct": 66,
+          "air_quality": 47
+        },
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "12:45",
+            "avg_pace": "12'45\"",
+            "speed_kmh": 4.7,
+            "heart_rate_bpm": 117
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "12:11",
+            "avg_pace": "12'11\"",
+            "speed_kmh": 4.9,
+            "heart_rate_bpm": 111
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "12:07",
+            "avg_pace": "12'07\"",
+            "speed_kmh": 5.0,
+            "heart_rate_bpm": 117
+          },
+          {
+            "split": 4,
+            "distance_km": 1.0,
+            "time": "25:48",
+            "avg_pace": "25'48\"",
+            "speed_kmh": 2.3,
+            "heart_rate_bpm": 111
+          },
+          {
+            "split": 5,
+            "distance_km": 0.39,
+            "time": "04:40",
+            "avg_pace": "11'57\"",
+            "speed_kmh": 5.0,
+            "heart_rate_bpm": 123
+          }
+        ],
+        "notes": "새벽 모닝 세션(6.26km, 573 kcal)에 이어 점심 식후 12:06~13:14 PM 67분간 4.39km(고도 78m)를 평균 심박수 114 BPM(최고 138 BPM, Effort 4 Moderate)으로 걸은 오후 세션. 1~3구간 12분대(시속 4.7~5.0km)로 쾌속 진행 후 4구간 휴식·여유 보행(25:48, 111 BPM)으로 심박을 식히고 마지막 0.39km를 11'57\"/km(123 BPM)로 마무리하며 422 kcal(활동 301 kcal)를 추가 소각. 누적 410.51 km(410km 돌파!) 및 34,949 kcal 도달."
+      }
+    ],
+    "daily_summary": {
+      "total_duration_str": "2:20:52",
+      "total_duration_seconds": 8452,
+      "total_distance_km": 10.65,
+      "total_active_kcal": 743,
+      "total_kcal": 995,
+      "total_elevation_gain_m": 195,
+      "avg_heart_rate_bpm": 117,
+      "evaluation": "🟡 목요일 분할 10.65km · 141분(995kcal) 완충 · 🏆 410km 돌파 (휴식·평지 권고)",
+      "notes": "목요일 분할 10.65km 완주(오전 73분 6.26km 573 kcal + 오후 68분 4.39km 422 kcal / 일일 합계 2시간 20분 52초, 10.65km, 활동 743 / 총 995 kcal, 총 상승고도 195m, 가중 평균 심박 117 BPM). 누적 410.51km(410km 돌파) 및 34,949kcal 도달. 다만 금일 141분(주간 120분 초과 3일차), 주간 누적 519분(월~목 무휴), 누적 고도 195m로 관절·피로 부하가 쌓였으므로 금일 밤 추가 운동 금지 및 금~일 중 1~2일 완전 휴식 + 평지 50분 이내 조절 필수."
+    }
+  },
+  {
+    "date": "2026-11-30",
+    "day_of_week": "Mon",
+    "time_of_day": "새벽/아침/오후",
+    "workout_type": "야외 걷기 2회 + 슬로우러닝 1km (Walk 2회 & Slow Run)",
+    "routine": "월요일 모닝 걷기·슬로우러닝(6.22km) + 오후 식후 리커버리 산책(3.14km) 분할 9.36km 루틴",
+    "sessions": [
+      {
+        "session_id": 1,
+        "workout_type": "걷기 (Walking)",
+        "name": "1차 월요일 모닝 걷기 & 5구간 1km 슬로우러닝",
+        "time_range": "05:42 ~ 06:54 AM",
+        "duration_str": "1:11:45",
+        "duration_seconds": 4305,
+        "distance_km": 6.22,
+        "active_kcal": 437,
+        "total_kcal": 565,
+        "elevation_gain_m": 114,
+        "avg_speed_kmh": 5.2,
+        "avg_pace": "11'31\"",
+        "avg_heart_rate_bpm": 124,
+        "max_heart_rate_bpm": 163,
+        "effort": "6 Moderate",
+        "weather": {
+          "temp_c": 4,
+          "humidity_pct": 83,
+          "air_quality": 45
+        },
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "12:51",
+            "avg_pace": "12'51\"",
+            "speed_kmh": 4.7,
+            "heart_rate_bpm": 119
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "11:20",
+            "avg_pace": "11'20\"",
+            "speed_kmh": 5.3,
+            "heart_rate_bpm": 124
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "11:31",
+            "avg_pace": "11'31\"",
+            "speed_kmh": 5.2,
+            "heart_rate_bpm": 119
+          },
+          {
+            "split": 4,
+            "distance_km": 1.0,
+            "time": "12:25",
+            "avg_pace": "12'25\"",
+            "speed_kmh": 4.8,
+            "heart_rate_bpm": 110
+          },
+          {
+            "split": 5,
+            "distance_km": 1.0,
+            "time": "07:21",
+            "avg_pace": "7'21\"",
+            "speed_kmh": 8.2,
+            "heart_rate_bpm": 149
+          },
+          {
+            "split": 6,
+            "distance_km": 1.22,
+            "time": "16:17",
+            "avg_pace": "13'21\"",
+            "speed_kmh": 4.5,
+            "heart_rate_bpm": null
+          }
+        ],
+        "notes": "3일(금~일) 휴식 후 월요일 새벽(05:42~06:54 AM, 4°C · 습도 83% · 공기질 45) 72분간 6.22km(고도 114m)를 완주하며 5구간(1km)에 7'21\"/km(시속 8.2km, 149 BPM) 슬로우 러닝을 결합한 세션. 심박존 분포 Z1 57:10 / Z2 04:33 / Z3 02:57 / Z4 06:00 (평균 124 / 최고 163 BPM), 총 565 kcal(활동 437 kcal) 소모로 누적 35,514 kcal(35,000 kcal 돌파) 및 누적 416.73 km 달성."
+      },
+      {
+        "session_id": 2,
+        "workout_type": "걷기 (Walking)",
+        "name": "2차 월요일 오후 리커버리 산책",
+        "time_range": "13:42 ~ 14:36 PM",
+        "duration_str": "0:54:02",
+        "duration_seconds": 3242,
+        "distance_km": 3.14,
+        "active_kcal": 201,
+        "total_kcal": 298,
+        "elevation_gain_m": 89,
+        "avg_speed_kmh": 3.49,
+        "avg_pace": "17'10\"",
+        "avg_heart_rate_bpm": 108,
+        "max_heart_rate_bpm": null,
+        "effort": "3 Easy",
+        "weather": {
+          "temp_c": 12,
+          "humidity_pct": 71,
+          "air_quality": 55
+        },
+        "splits": [
+          {
+            "split": 1,
+            "distance_km": 1.0,
+            "time": "12:21",
+            "avg_pace": "12'21\"",
+            "speed_kmh": 4.9,
+            "heart_rate_bpm": 102
+          },
+          {
+            "split": 2,
+            "distance_km": 1.0,
+            "time": "21:40",
+            "avg_pace": "21'40\"",
+            "speed_kmh": 2.8,
+            "heart_rate_bpm": 107
+          },
+          {
+            "split": 3,
+            "distance_km": 1.0,
+            "time": "14:12",
+            "avg_pace": "14'12\"",
+            "speed_kmh": 4.2,
+            "heart_rate_bpm": 110
+          },
+          {
+            "split": 4,
+            "distance_km": 0.14,
+            "time": "02:26",
+            "avg_pace": "16'22\"",
+            "speed_kmh": 3.7,
+            "heart_rate_bpm": 113
+          }
+        ],
+        "notes": "새벽 모닝 걷기·슬로우러닝(6.22km, 565 kcal)에 이어 오후 13:42~14:36 PM(12°C · 습도 71% · 공기질 55) 54분간 3.14km(고도 89m)를 평균 심박 108 BPM(Effort 3 Easy)의 편안한 강도로 걸은 2차 리커버리 산책. 1구간 12분대(102 BPM)로 산뜻하게 시작해 2구간 여유 보행 후 3~4구간 110~113 BPM으로 안정 마무리하며 298 kcal(활동 201 kcal)를 추가 소각. 누적 419.87 km 및 35,812 kcal 도달."
+      }
+    ],
+    "daily_summary": {
+      "total_duration_str": "2:05:47",
+      "total_duration_seconds": 7547,
+      "total_distance_km": 9.36,
+      "total_active_kcal": 638,
+      "total_kcal": 863,
+      "total_elevation_gain_m": 203,
+      "avg_heart_rate_bpm": 117,
+      "evaluation": "🟢 월요일 분할 9.36km · 126분(863kcal) 적정 완충 · 🏆 35,812 kcal",
+      "notes": "월요일 분할 9.36km 완주(오전 걷기·슬로우러닝 72분 565 kcal + 오후 108 BPM 리커버리 54분 298 kcal / 일일 합계 2시간 05분 47초, 9.36km, 활동 638 / 총 863 kcal, 총 고도 203m, 가중 평균 심박 117 BPM). 누적 419.87km(420km 목전) · 35,812kcal 도달. 금주 120분 초과(1/1회)를 월요일에 사용했고 총 고도 203m에 도달했으므로 금일 저녁 추가 운동 금지 및 화요일 평지 50~60분 조절 권고."
+    }
   }
 ]
