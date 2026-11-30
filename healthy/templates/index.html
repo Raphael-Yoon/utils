@@ -20,7 +20,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
   
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/style.css?v=20261129d">
 </head>
 <body>
   <div class="container">
@@ -34,6 +34,12 @@
         <div class="brand-titles">
           <h1>🍃 바람길</h1>
         </div>
+      </div>
+      <div class="header-actions">
+        <a href="/squat" class="header-action-btn" title="실시간 호흡·템포 홈트 가이드 (스쿼트 · 카프 레이즈)">
+          <span>🏋️</span>
+          <span>홈트 가이드</span>
+        </a>
       </div>
     </header>
 
@@ -49,11 +55,11 @@
         <div class="kpi-main-val">
           <span class="kpi-number" id="kpi-muscle">--</span>
           <span class="kpi-unit">kg</span>
-          <span style="margin-left: 0.8rem; font-size: 1.1rem; color: var(--text-dim); font-weight: 500;">/ 체중 <strong id="kpi-weight" style="color:#FFF;">--</strong> kg</span>
+          <span style="margin-left: 0.35rem; font-size: 1.05rem; color: var(--text-dim); font-weight: 500; white-space: nowrap;">/ 체중 <strong id="kpi-weight" style="color:#FFF;">--</strong> kg</span>
         </div>
         <div class="kpi-subtext" style="flex-wrap: wrap; gap: 0.4rem;">
           <span class="status-tag tag-success" id="kpi-muscle-status">★ 35.0kg 사수선 수성</span>
-          <span class="status-tag" id="kpi-fat-tag" style="background: rgba(244, 63, 94, 0.15); color: #FDA4AF; border: 1px solid rgba(244, 63, 94, 0.3);">체지방 <strong id="kpi-fat-mass">--</strong>kg (<span id="kpi-fat-pct">--</span>%)</span>
+          <span class="status-tag" id="kpi-fat-tag" style="background: rgba(244, 63, 94, 0.15); color: #FDA4AF; border: 1px solid rgba(244, 63, 94, 0.3);"><span>체지방 <strong id="kpi-fat-mass">--</strong>kg (<span id="kpi-fat-pct">--</span>%)</span></span>
           <span id="kpi-body-date" style="font-size:0.75rem; width: 100%;">측정치 로딩 중...</span>
         </div>
       </div>
@@ -67,7 +73,7 @@
         <div class="kpi-main-val">
           <span class="kpi-number" id="kpi-week-distance">--</span>
           <span class="kpi-unit">km</span>
-          <span style="margin-left: 0.8rem; font-size: 1.1rem; color: var(--text-dim); font-weight: 500;">/ <strong id="kpi-week-kcal" style="color:#FFF;">--</strong> kcal</span>
+          <span style="margin-left: 0.35rem; font-size: 1.05rem; color: var(--text-dim); font-weight: 500; white-space: nowrap;">/ <strong id="kpi-week-kcal" style="color:#FFF;">--</strong> kcal</span>
         </div>
         <div class="kpi-subtext">
           <span class="status-tag tag-info" id="kpi-week-sessions">로딩 중...</span>
@@ -83,14 +89,14 @@
         </div>
         <div class="kpi-main-val">
           <span class="kpi-number" id="kpi-exam-dday" style="color: #A78BFA;">D---</span>
-          <span class="kpi-unit" id="kpi-exam-target-date">2026-11-17 예정</span>
+          <span class="kpi-unit" id="kpi-exam-target-date">검진 일정 로딩 중...</span>
         </div>
         <div class="kpi-subtext" style="flex-wrap: wrap; gap: 0.4rem;">
-          <span class="status-tag" id="kpi-latest-fbs-tag" style="background: rgba(239, 68, 68, 0.15); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.3);">
-            🩸 기상 공복혈당 <strong id="kpi-fbs-val">--</strong> mg/dL (<span id="kpi-fbs-date">--</span>)
+          <span class="status-tag" id="kpi-latest-fbs-tag" style="background: rgba(16, 185, 129, 0.15); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.3);">
+            <span>🩸 최신 공복혈당 <strong id="kpi-fbs-val">--</strong> mg/dL (<span id="kpi-fbs-date">--</span>)</span>
           </span>
-          <span id="kpi-exam-latest-summary" style="font-size: 0.74rem; width: 100%; color: var(--text-muted);">
-            최근 검진: HbA1c 5.7% | 공복 111 | TG 157 | 요산 7.81
+          <span id="kpi-exam-latest-summary" style="font-size: 0.74rem; width: 100%; color: var(--text-muted); line-height: 1.45; word-break: keep-all;">
+            최근 검진 수치 로딩 중...
           </span>
         </div>
       </div>
@@ -103,11 +109,11 @@
         </div>
         <div class="kpi-main-val">
           <span class="kpi-number" id="kpi-total-dist">--</span>
-          <span style="margin-left: 0.8rem; font-size: 1.1rem; color: var(--text-dim); font-weight: 500;">/ <strong id="kpi-total-kcal" style="color:#FFF;">--</strong></span>
+          <span style="margin-left: 0.35rem; font-size: 1.05rem; color: var(--text-dim); font-weight: 500; white-space: nowrap;">/ <strong id="kpi-total-kcal" style="color:#FFF;">--</strong></span>
         </div>
         <div class="kpi-subtext">
           <span class="status-tag tag-warning">무결점 선제 신장 보호</span>
-          <span id="kpi-total-period" style="font-size:0.75rem;">2026.09.14 ~ 현재</span>
+          <span id="kpi-total-period" style="font-size:0.75rem; white-space: nowrap;">2026.09.14 ~ 현재</span>
         </div>
       </div>
 
@@ -117,10 +123,18 @@
     <section class="glass-panel weekly-plan" id="weekly-plan" aria-label="이번 주 운동 진행 현황">
       <div class="weekly-head">
         <div>
-          <h3>🗓️ 이번 주 운동 진행 · 예정</h3>
+          <h3 id="weekly-title">🗓️ 이번 주 운동 진행 · 예정</h3>
           <p id="weekly-range">로딩 중...</p>
         </div>
-        <span class="status-tag tag-info" id="weekly-next">다음 운동 확인 중...</span>
+        <div class="weekly-head-right">
+          <div class="weekly-nav-group">
+            <button type="button" class="pill-btn" onclick="changeWeekOffset(-1)" title="이전 주로 이동">◀ 이전 주</button>
+            <button type="button" class="pill-btn" id="btn-week-current" onclick="resetWeekOffset()" style="display:none;">이번 주</button>
+            <button type="button" class="pill-btn" id="btn-week-next" onclick="changeWeekOffset(1)" disabled title="다음 주로 이동">다음 주 ▶</button>
+          </div>
+          <span class="status-tag tag-info" id="weekly-next">다음 운동 확인 중...</span>
+          <a href="/squat" class="pill-btn squat-quick-link" title="홈트 가이드 (스쿼트 · 카프 레이즈)">🏋️ 홈트 가이드</a>
+        </div>
       </div>
       <div class="weekly-days" id="weekly-days"></div>
       <div class="weekly-guards" id="weekly-guards"></div>
@@ -251,38 +265,38 @@
         </div>
       </div>
 
-      <!-- Chart 3: Clinical Blood Lab Results (피검사 4대 KPI 시계열) -->
+      <!-- Chart 3: Clinical Blood Lab Results (피검사 KPI 시계열) -->
       <div class="glass-panel chart-card col-span-12" id="panel-clinical-chart">
         <div class="chart-header">
           <div class="chart-titles">
             <h3>🩺 분기별 정기 피검사(내분비내과) 목표 추이 시계열</h3>
-            <p>2026년 2월, 4월, 5월, 8월 5대 핵심 임상 지표 개선 추이 및 최종 목표선</p>
+            <p id="clinicalChartSubtitle">정기 피검사 5대 핵심 임상 지표 개선 추이 및 최종 목표선 로딩 중...</p>
           </div>
           <span class="chart-badge">내분비내과 정기 검진</span>
         </div>
         <div class="chart-canvas-container" style="min-height: 290px;">
           <canvas id="clinicalChartCanvas"></canvas>
         </div>
-        <div class="target-legends">
+        <div class="target-legends" id="clinicalTargetLegends">
           <div class="target-legend-item">
             <span class="legend-bullet" style="background:#10B981;"></span>
-            <span>당화혈색소 HbA1c (6.1% ➔ 5.7% | <strong>목표: 5.5% 이하</strong>)</span>
+            <span id="clinicalLegendHba1c">당화혈색소 HbA1c (<strong>목표: 5.5% 이하</strong>)</span>
           </div>
           <div class="target-legend-item">
             <span class="legend-bullet" style="background:#EF4444;"></span>
-            <span>공복혈당 Glucose (117 ➔ 111 mg/dL | <strong>목표: 95 이하</strong>)</span>
+            <span id="clinicalLegendGlucose">공복혈당 Glucose (<strong>목표: 95 이하</strong>)</span>
           </div>
           <div class="target-legend-item">
             <span class="legend-bullet" style="background:#8B5CF6;"></span>
-            <span>중성지방 TG (217 ➔ 157 mg/dL | <strong>목표: 120 이하</strong>)</span>
+            <span id="clinicalLegendTg">중성지방 TG (<strong>목표: 120 이하</strong>)</span>
           </div>
           <div class="target-legend-item">
             <span class="legend-bullet" style="background:#F59E0B;"></span>
-            <span>요산 Uric Acid (7.3 ➔ 7.81 mg/dL | <strong>목표: 6.50 이하</strong>)</span>
+            <span id="clinicalLegendUric">요산 Uric Acid (<strong>목표: 6.50 이하</strong>)</span>
           </div>
           <div class="target-legend-item">
             <span class="legend-bullet" style="background:#06B6D4;"></span>
-            <span>LDL 콜레스테롤 (105 ➔ 74 mg/dL | <strong>유지선: 70~80</strong>)</span>
+            <span id="clinicalLegendLdl">LDL 콜레스테롤 (<strong>유지선: 70~80</strong>)</span>
           </div>
         </div>
       </div>
@@ -298,12 +312,16 @@
           🏃 데일리 운동 일지 및 세션 상세
         </button>
         <button type="button" class="nav-tab-btn" data-target="tab-clinical" id="tab-btn-clinical">
-          📋 혈액검사 전 항목 종합 비교표 (33개 항목)
+          📋 혈액검사 전 항목 종합 비교표 <span id="tab-clinical-count"></span>
         </button>
       </div>
 
       <!-- Tab 1: Workout History Accordions -->
       <div class="tab-content-panel" id="tab-workouts">
+        <div class="workout-log-toolbar" id="workoutLogToolbar">
+          <div class="workout-month-pills" id="workoutMonthPills"></div>
+          <div class="workout-pager" id="workoutPager"></div>
+        </div>
         <div class="workout-list" id="workoutListContainer">
           <div style="padding: 2rem; text-align: center; color: var(--text-dim);">운동 기록 로딩 중...</div>
         </div>
@@ -313,21 +331,18 @@
       <div class="tab-content-panel" id="tab-clinical" style="display: none;">
         <div class="clinical-table-wrapper">
           <table class="clinical-full-table">
-            <thead>
+            <thead id="clinicalTableHead">
               <tr>
                 <th>구분</th>
                 <th>검사항목</th>
-                <th>2026-02-23 (출발점)</th>
-                <th>2026-04-02</th>
-                <th>2026-05-19</th>
-                <th>2026-08-18 (최신)</th>
+                <th>로딩 중...</th>
                 <th>참고치 및 단위</th>
                 <th>판정 및 추이</th>
               </tr>
             </thead>
             <tbody id="clinicalTableBody">
               <tr>
-                <td colspan="8" style="text-align: center; padding: 2rem; color: var(--text-dim);">피검사 데이터 로딩 중...</td>
+                <td colspan="5" style="text-align: center; padding: 2rem; color: var(--text-dim);">피검사 데이터 로딩 중...</td>
               </tr>
             </tbody>
           </table>
@@ -346,6 +361,6 @@
   </div>
 
   <!-- Dashboard JavaScript -->
-  <script src="/static/js/dashboard.js"></script>
+  <script src="/static/js/dashboard.js?v=20261129d"></script>
 </body>
 </html>

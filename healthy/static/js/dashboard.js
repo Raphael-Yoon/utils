@@ -77,7 +77,7 @@ function initTabNavigation() {
    ========================================================================== */
 async function loadSummaryKPIs() {
   try {
-    const res = await fetch('/api/summary');
+    const res = await fetch('/api/summary', { cache: 'no-store' });
     const data = await res.json();
     if (data.status !== 'success') return;
 
@@ -88,7 +88,7 @@ async function loadSummaryKPIs() {
     const muscleStatus = document.getElementById('kpi-muscle-status');
     if (muscleStatus) {
       muscleStatus.textContent = `★ ${b.muscle_line_status}`;
-      muscleStatus.className = b.skeletal_muscle_kg >= 35.0 ? 'status-tag tag-success' : 'status-tag tag-warning';
+      muscleStatus.className = b.is_muscle_ok ? 'status-tag tag-success' : 'status-tag tag-warning';
     }
     const fatMassEl = document.getElementById('kpi-fat-mass');
     if (fatMassEl) fatMassEl.textContent = b.body_fat_kg ? b.body_fat_kg.toFixed(1) : '--';
@@ -112,14 +112,29 @@ async function loadSummaryKPIs() {
 
     // Clinical D-Day & Fasting Blood Sugar
     const c = data.clinical;
-    document.getElementById('kpi-exam-dday').textContent = `D-${c.d_day}`;
-    document.getElementById('kpi-exam-target-date').textContent = `${c.target_date} (4분기 정기검진)`;
+    const dDayText = c.d_day > 0 ? `D-${c.d_day}` : (c.d_day === 0 ? 'D-Day' : `D+${Math.abs(c.d_day)}`);
+    document.getElementById('kpi-exam-dday').textContent = dDayText;
+    document.getElementById('kpi-exam-target-date').textContent = `${c.target_date} 차기 검진`;
 
+    const fbsTagEl = document.getElementById('kpi-latest-fbs-tag');
     const fbsValEl = document.getElementById('kpi-fbs-val');
     const fbsDateEl = document.getElementById('kpi-fbs-date');
     if (data.fasting_blood_sugar) {
-      if (fbsValEl) fbsValEl.textContent = data.fasting_blood_sugar.glucose;
-      if (fbsDateEl) fbsDateEl.textContent = `${data.fasting_blood_sugar.date.substring(5)} 측정`;
+      const gl = data.fasting_blood_sugar.glucose;
+      const src = data.fasting_blood_sugar.source || '측정';
+      if (fbsValEl) fbsValEl.textContent = gl;
+      if (fbsDateEl) fbsDateEl.textContent = `${data.fasting_blood_sugar.date.substring(5)} ${src}`;
+      if (fbsTagEl) {
+        if (gl <= 99) {
+          fbsTagEl.style.background = 'rgba(16, 185, 129, 0.15)';
+          fbsTagEl.style.color = '#6EE7B7';
+          fbsTagEl.style.border = '1px solid rgba(16, 185, 129, 0.3)';
+        } else {
+          fbsTagEl.style.background = 'rgba(239, 68, 68, 0.15)';
+          fbsTagEl.style.color = '#FCA5A5';
+          fbsTagEl.style.border = '1px solid rgba(239, 68, 68, 0.3)';
+        }
+      }
     } else {
       if (fbsValEl) fbsValEl.textContent = '--';
       if (fbsDateEl) fbsDateEl.textContent = '기록 없음';
@@ -127,7 +142,8 @@ async function loadSummaryKPIs() {
 
     const examSummaryEl = document.getElementById('kpi-exam-latest-summary');
     if (examSummaryEl) {
-      examSummaryEl.textContent = `피검사 기준 (${c.exam_date}): HbA1c ${c.hba1c}% | 공복 ${c.glucose || 111} | TG ${c.tg} | 요산 ${c.uric_acid}`;
+      const exDate = (c.exam_date || '').slice(5) || '--';
+      examSummaryEl.textContent = `(${exDate}) HbA1c ${c.hba1c}% · 공복 ${c.glucose ?? '--'} · TG ${c.tg ?? '--'} · LDL ${c.ldl ?? '--'} · 요산 ${c.uric_acid ?? '--'}`;
     }
 
   } catch (err) {
@@ -158,7 +174,7 @@ async function renderBodyCompChart() {
   if (!ctx) return;
 
   try {
-    const res = await fetch('/api/chart/body-comp');
+    const res = await fetch('/api/chart/body-comp', { cache: 'no-store' });
     const data = await res.json();
     if (data.status !== 'success') return;
     cachedBodyCompData = data;
@@ -439,7 +455,7 @@ async function renderWorkoutChart() {
 
   try {
     const query = new URLSearchParams({ days: filterState.days, sport: filterState.sport }).toString();
-    const res = await fetch(`/api/chart/workouts?${query}`);
+    const res = await fetch(`/api/chart/workouts?${query}`, { cache: 'no-store' });
     const data = await res.json();
     if (data.status !== 'success') return;
     updateWorkoutSummary(data);
@@ -689,15 +705,37 @@ function updateWorkoutSummary(data) {
   textEl.innerHTML = summaryHtml;
 }
 
-// 3.3 Clinical Lab Results Chart (피검사 4대 KPI 시계열 + 목표선)
+// 3.3 Clinical Lab Results Chart (피검사 KPI 시계열 + 목표선)
+function _firstLastNonNull(arr) {
+  const valid = (arr || []).filter(v => v !== null && v !== undefined);
+  return valid.length ? [valid[0], valid[valid.length - 1]] : [null, null];
+}
+
 async function renderClinicalChart() {
   const ctx = document.getElementById('clinicalChartCanvas');
   if (!ctx) return;
 
   try {
-    const res = await fetch('/api/chart/clinical');
+    const res = await fetch('/api/chart/clinical', { cache: 'no-store' });
     const data = await res.json();
     if (data.status !== 'success') return;
+
+    // 차트 부제목 및 하단 범례 DB 실시간 반영
+    const subEl = document.getElementById('clinicalChartSubtitle');
+    if (subEl && data.labels && data.labels.length) {
+      subEl.textContent = `${data.labels[0]} ~ ${data.labels[data.labels.length - 1]} (총 ${data.labels.length}회 검진) 5대 핵심 임상 지표 추이 및 최종 목표선`;
+    }
+    const [hb0, hb1] = _firstLastNonNull(data.hba1c);
+    const [gl0, gl1] = _firstLastNonNull(data.glucose);
+    const [tg0, tg1] = _firstLastNonNull(data.tg);
+    const [ua0, ua1] = _firstLastNonNull(data.uric_acid);
+    const [ld0, ld1] = _firstLastNonNull(data.ldl);
+    const setLeg = (id, html) => { const el = document.getElementById(id); if (el) el.innerHTML = html; };
+    if (hb0 !== null) setLeg('clinicalLegendHba1c', `당화혈색소 HbA1c (${hb0}% ➔ ${hb1}% | <strong>목표: 5.5% 이하</strong>)`);
+    if (gl0 !== null) setLeg('clinicalLegendGlucose', `공복혈당 Glucose (${gl0} ➔ ${gl1} mg/dL | <strong>목표: 95 이하</strong>)`);
+    if (tg0 !== null) setLeg('clinicalLegendTg', `중성지방 TG (${tg0} ➔ ${tg1} mg/dL | <strong>목표: 120 이하</strong>)`);
+    if (ua0 !== null) setLeg('clinicalLegendUric', `요산 Uric Acid (${ua0} ➔ ${ua1} mg/dL | <strong>목표: 6.50 이하</strong>)`);
+    if (ld0 !== null) setLeg('clinicalLegendLdl', `LDL 콜레스테롤 (${ld0} ➔ ${ld1} mg/dL | <strong>유지선: 70~80</strong>)`);
 
     if (clinicalChart) clinicalChart.destroy();
 
@@ -802,160 +840,256 @@ async function renderClinicalChart() {
 /* ==========================================================================
    4. Workout History List Loader (Accordion)
    ========================================================================== */
+const WORKOUTS_PER_PAGE = 7;
+const workoutLogState = {
+  allWorkouts: [],
+  month: 'all',
+  page: 1,
+};
+
+function setWorkoutMonth(month) {
+  workoutLogState.month = month;
+  workoutLogState.page = 1;
+  renderWorkoutsPage();
+}
+
+function setWorkoutPage(page) {
+  workoutLogState.page = page;
+  renderWorkoutsPage();
+}
+
+function renderWorkoutCard(w) {
+  const evalTagClass = w.evaluation.includes('적정') ? 'tag-success' : 'tag-warning';
+  const routineLabel = w.routine_name || w.workout_type;
+
+  const bodyCompBadge = w.body_comp ? `
+    <span class="status-tag tag-info" title="샤워 후 체성분 측정">
+      ⚖️ ${w.body_comp.weight_kg}kg | 근육 ${w.body_comp.skeletal_muscle_kg}kg (${w.body_comp.body_fat_pct}%)
+    </span>
+  ` : '';
+
+  const fbsBadge = w.fasting_blood_sugar ? `
+    <span class="status-tag" style="background: rgba(239, 68, 68, 0.18); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); font-weight: 600;" title="기상 직후 공복혈당 측정치">
+      🩸 기상혈당 ${w.fasting_blood_sugar} mg/dL
+    </span>
+  ` : '';
+
+  const waterBadge = `
+    <button type="button" class="workout-water-pill ${w.water_achieved ? 'achieved' : ''}" data-water-date="${w.date}" onclick="event.stopPropagation(); toggleWaterIntake('${w.date}')" title="${w.date} 물 2L+ 클릭 체크">
+      ${w.water_achieved ? '✅💧 2L+' : '💧 2L+'}
+    </button>
+  `;
+
+  const squatBadge = w.squat ? `
+    <span class="workout-squat-pill" title="스쿼트 가이드 완료 (${w.squat.total_sets}세트 · 총 ${w.squat.total_reps}회)">
+      ✅🏋️ 스쿼트 ${w.squat.label}
+    </span>
+  ` : '';
+
+  const calfBadge = w.calf ? `
+    <span class="workout-calf-pill" title="카프 레이즈 완료 (${w.calf.total_sets}세트 · 총 ${w.calf.total_reps}회)">
+      ✅🦶 카프레이즈 ${w.calf.label}
+    </span>
+  ` : '';
+
+  const sessionsHtml = w.sessions.map(s => {
+    const splitsHtml = (s.splits && s.splits.length > 0) ? `
+      <table class="splits-table">
+        <thead>
+          <tr>
+            <th>구간</th>
+            <th>거리</th>
+            <th>시간</th>
+            <th>속도/페이스</th>
+            <th>심박수</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${s.splits.map(sp => `
+            <tr>
+              <td>Split ${sp.split_no}</td>
+              <td>${sp.distance_km ? sp.distance_km + 'km' : '--'}</td>
+              <td>${sp.time_str || '--'}</td>
+              <td>${sp.speed_kmh ? sp.speed_kmh + ' km/h' : '--'}</td>
+              <td>${sp.heart_rate_bpm ? sp.heart_rate_bpm + ' BPM' : '--'}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    ` : '';
+
+    return `
+      <div class="session-box">
+        <div class="session-title-bar">
+          <span class="session-name">세션 ${s.session_no}. ${s.name}</span>
+          <span class="status-tag ${s.sport_type.includes('자전거') ? 'tag-info' : 'tag-success'}">
+            ${s.sport_type}
+          </span>
+        </div>
+        <div class="session-stat-grid">
+          <div class="stat-item">
+            <span>운동 시간</span>
+            <strong>${s.duration_str}</strong>
+          </div>
+          <div class="stat-item">
+            <span>이동 거리</span>
+            <strong>${s.distance_km} km ${s.estimated_distance_km ? '(보정 ' + s.estimated_distance_km + 'k)' : ''}</strong>
+          </div>
+          <div class="stat-item">
+            <span>소모 칼로리</span>
+            <strong>${s.total_kcal} kcal</strong>
+          </div>
+          <div class="stat-item">
+            <span>평균 심박</span>
+            <strong>${s.avg_heart_rate_bpm ? s.avg_heart_rate_bpm + ' BPM' : '--'}</strong>
+          </div>
+          <div class="stat-item">
+            <span>상승 고도</span>
+            <strong>${s.elevation_gain_m} m</strong>
+          </div>
+          <div class="stat-item">
+            <span>운동 강도</span>
+            <strong>${s.effort || '--'}</strong>
+          </div>
+        </div>
+        ${s.notes ? `<div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.4rem;">💡 ${s.notes}</div>` : ''}
+        ${splitsHtml}
+      </div>
+    `;
+  }).join('');
+
+  const dayMap = {
+    Mon: '월요일',
+    Tue: '화요일',
+    Wed: '수요일',
+    Thu: '목요일',
+    Fri: '금요일',
+    Sat: '토요일',
+    Sun: '일요일',
+    월: '월요일',
+    화: '화요일',
+    수: '수요일',
+    목: '목요일',
+    금: '금요일',
+    토: '토요일',
+    일: '일요일'
+  };
+  const dayName = dayMap[w.day_of_week] || (w.day_of_week ? (w.day_of_week.endsWith('요일') ? w.day_of_week : `${w.day_of_week}요일`) : '');
+
+  return `
+    <div class="workout-day-card" id="workout-card-${w.id}">
+      <div class="workout-day-header" onclick="toggleWorkoutCard('${w.id}')">
+        <div class="workout-day-info">
+          <span class="workout-date-badge">${w.date}</span>
+          <span class="workout-day-name">${dayName}</span>
+          <span class="workout-routine-tag" title="${routineLabel}">${routineLabel}</span>
+          <span class="status-tag ${evalTagClass} workout-eval-tag" title="${w.evaluation}">${w.evaluation}</span>
+          ${bodyCompBadge}
+          ${fbsBadge}
+          ${waterBadge}
+          ${squatBadge}
+          ${calfBadge}
+        </div>
+        <div class="workout-metrics-summary">
+          <div class="metric-pill">
+            <span>시간:</span> <strong>${w.summary.total_duration_str}</strong>
+          </div>
+          <div class="metric-pill">
+            <span>거리:</span> <strong>${w.summary.total_distance_km} km</strong>
+          </div>
+          <div class="metric-pill">
+            <span>칼로리:</span> <strong>${w.summary.total_kcal} kcal</strong>
+          </div>
+          <span class="chevron-icon">▼</span>
+        </div>
+      </div>
+      <div class="workout-day-body">
+        <div class="workout-expanded-meta">
+          <span><strong>루틴:</strong> ${routineLabel}</span>
+          <span class="status-tag ${evalTagClass}">${w.evaluation}</span>
+        </div>
+        ${w.notes ? `
+          <div class="coaching-quote-box">
+            <div class="coaching-author">🩺 임상 코칭 피드백 & 데일리 요약 (개발4팀 임선우 수석 튜터)</div>
+            <div>${w.notes}</div>
+          </div>
+        ` : ''}
+        <div class="sessions-subgrid">
+          ${sessionsHtml}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderWorkoutsPage() {
+  const container = document.getElementById('workoutListContainer');
+  const monthPillsEl = document.getElementById('workoutMonthPills');
+  const pagerEl = document.getElementById('workoutPager');
+  if (!container) return;
+
+  const all = workoutLogState.allWorkouts || [];
+  if (all.length === 0) {
+    if (monthPillsEl) monthPillsEl.innerHTML = '';
+    if (pagerEl) pagerEl.innerHTML = '';
+    container.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--text-dim);">해당 조건의 운동 기록이 없습니다.</div>';
+    return;
+  }
+
+  const monthCounts = {};
+  all.forEach(w => {
+    const ym = (w.date || '').slice(0, 7);
+    if (ym) monthCounts[ym] = (monthCounts[ym] || 0) + 1;
+  });
+
+  if (workoutLogState.month !== 'all' && !monthCounts[workoutLogState.month]) {
+    workoutLogState.month = 'all';
+    workoutLogState.page = 1;
+  }
+
+  const months = Object.keys(monthCounts).sort((a, b) => b.localeCompare(a));
+  if (monthPillsEl) {
+    const pills = [
+      `<button type="button" class="workout-month-btn ${workoutLogState.month === 'all' ? 'active' : ''}" onclick="setWorkoutMonth('all')">전체 <span class="workout-month-count">${all.length}일</span></button>`,
+      ...months.map(ym => `<button type="button" class="workout-month-btn ${workoutLogState.month === ym ? 'active' : ''}" onclick="setWorkoutMonth('${ym}')">${ym} <span class="workout-month-count">${monthCounts[ym]}일</span></button>`)
+    ];
+    monthPillsEl.innerHTML = pills.join('');
+  }
+
+  const filtered = workoutLogState.month === 'all'
+    ? all
+    : all.filter(w => (w.date || '').startsWith(workoutLogState.month));
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / WORKOUTS_PER_PAGE));
+  workoutLogState.page = Math.min(Math.max(1, workoutLogState.page), totalPages);
+  const page = workoutLogState.page;
+
+  if (pagerEl) {
+    pagerEl.innerHTML = `
+      <button type="button" class="workout-page-btn" ${page <= 1 ? 'disabled' : ''} onclick="setWorkoutPage(${page - 1})">◀ 이전</button>
+      <span class="workout-page-info">${page} / ${totalPages} 페이지 (총 ${filtered.length}일)</span>
+      <button type="button" class="workout-page-btn" ${page >= totalPages ? 'disabled' : ''} onclick="setWorkoutPage(${page + 1})">다음 ▶</button>
+    `;
+  }
+
+  const start = (page - 1) * WORKOUTS_PER_PAGE;
+  const pageItems = filtered.slice(start, start + WORKOUTS_PER_PAGE);
+  container.innerHTML = pageItems.map(renderWorkoutCard).join('');
+}
+
 async function loadWorkoutsList() {
   const container = document.getElementById('workoutListContainer');
   if (!container) return;
 
   try {
     const query = new URLSearchParams({ days: filterState.days, sport: filterState.sport }).toString();
-    const res = await fetch(`/api/workouts?${query}`);
+    const res = await fetch(`/api/workouts?${query}`, { cache: 'no-store' });
     const data = await res.json();
     if (data.status !== 'success') return;
 
-    if (!data.workouts || data.workouts.length === 0) {
-      container.innerHTML = '<div style="padding: 2rem; text-align: center; color: var(--text-dim);">해당 조건의 운동 기록이 없습니다.</div>';
-      return;
-    }
-
-    container.innerHTML = data.workouts.map((w, idx) => {
-      const isFirst = idx === 0 ? 'open' : '';
-      const evalTagClass = w.evaluation.includes('적정') ? 'tag-success' : 'tag-warning';
-      
-      const bodyCompBadge = w.body_comp ? `
-        <span class="status-tag tag-info" title="샤워 후 체성분 측정">
-          ⚖️ ${w.body_comp.weight_kg}kg | 근육 ${w.body_comp.skeletal_muscle_kg}kg (${w.body_comp.body_fat_pct}%)
-        </span>
-      ` : '';
-
-      const fbsBadge = w.fasting_blood_sugar ? `
-        <span class="status-tag" style="background: rgba(239, 68, 68, 0.18); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.35); font-weight: 600;" title="기상 직후 공복혈당 측정치">
-          🩸 기상혈당 ${w.fasting_blood_sugar} mg/dL
-        </span>
-      ` : '';
-
-      const sessionsHtml = w.sessions.map((s, sIdx) => {
-        const splitsHtml = (s.splits && s.splits.length > 0) ? `
-          <table class="splits-table">
-            <thead>
-              <tr>
-                <th>구간</th>
-                <th>거리</th>
-                <th>시간</th>
-                <th>속도/페이스</th>
-                <th>심박수</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${s.splits.map(sp => `
-                <tr>
-                  <td>Split ${sp.split_no}</td>
-                  <td>${sp.distance_km ? sp.distance_km + 'km' : '--'}</td>
-                  <td>${sp.time_str || '--'}</td>
-                  <td>${sp.speed_kmh ? sp.speed_kmh + ' km/h' : '--'}</td>
-                  <td>${sp.heart_rate_bpm ? sp.heart_rate_bpm + ' BPM' : '--'}</td>
-                </tr>
-              `).join('')}
-            </tbody>
-          </table>
-        ` : '';
-
-        return `
-          <div class="session-box">
-            <div class="session-title-bar">
-              <span class="session-name">세션 ${s.session_no}. ${s.name}</span>
-              <span class="status-tag ${s.sport_type.includes('자전거') ? 'tag-info' : 'tag-success'}">
-                ${s.sport_type}
-              </span>
-            </div>
-            <div class="session-stat-grid">
-              <div class="stat-item">
-                <span>운동 시간</span>
-                <strong>${s.duration_str}</strong>
-              </div>
-              <div class="stat-item">
-                <span>이동 거리</span>
-                <strong>${s.distance_km} km ${s.estimated_distance_km ? '(보정 ' + s.estimated_distance_km + 'k)' : ''}</strong>
-              </div>
-              <div class="stat-item">
-                <span>소모 칼로리</span>
-                <strong>${s.total_kcal} kcal</strong>
-              </div>
-              <div class="stat-item">
-                <span>평균 심박</span>
-                <strong>${s.avg_heart_rate_bpm ? s.avg_heart_rate_bpm + ' BPM' : '--'}</strong>
-              </div>
-              <div class="stat-item">
-                <span>상승 고도</span>
-                <strong>${s.elevation_gain_m} m</strong>
-              </div>
-              <div class="stat-item">
-                <span>운동 강도</span>
-                <strong>${s.effort || '--'}</strong>
-              </div>
-            </div>
-            ${s.notes ? `<div style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.4rem;">💡 ${s.notes}</div>` : ''}
-            ${splitsHtml}
-          </div>
-        `;
-      }).join('');
-
-      const dayMap = {
-        Mon: '월요일',
-        Tue: '화요일',
-        Wed: '수요일',
-        Thu: '목요일',
-        Fri: '금요일',
-        Sat: '토요일',
-        Sun: '일요일',
-        월: '월요일',
-        화: '화요일',
-        수: '수요일',
-        목: '목요일',
-        금: '금요일',
-        토: '토요일',
-        일: '일요일'
-      };
-      const dayName = dayMap[w.day_of_week] || (w.day_of_week ? (w.day_of_week.endsWith('요일') ? w.day_of_week : `${w.day_of_week}요일`) : '');
-
-      return `
-        <div class="workout-day-card ${isFirst}" id="workout-card-${w.id}">
-          <div class="workout-day-header" onclick="toggleWorkoutCard('${w.id}')">
-            <div class="workout-day-info">
-              <span class="workout-date-badge">${w.date}</span>
-              <span class="workout-day-name">${dayName}</span>
-              <span class="workout-routine-tag">${w.routine_name || w.workout_type}</span>
-              <span class="status-tag ${evalTagClass}">${w.evaluation}</span>
-              ${bodyCompBadge}
-              ${fbsBadge}
-            </div>
-            <div class="workout-metrics-summary">
-              <div class="metric-pill">
-                <span>시간:</span> <strong>${w.summary.total_duration_str}</strong>
-              </div>
-              <div class="metric-pill">
-                <span>거리:</span> <strong>${w.summary.total_distance_km} km</strong>
-              </div>
-              <div class="metric-pill">
-                <span>칼로리:</span> <strong>${w.summary.total_kcal} kcal</strong>
-              </div>
-              <span class="chevron-icon">▼</span>
-            </div>
-          </div>
-          <div class="workout-day-body">
-            ${w.notes ? `
-              <div class="coaching-quote-box">
-                <div class="coaching-author">🩺 임상 코칭 피드백 & 데일리 요약 (개발4팀 임선우 수석 튜터)</div>
-                <div>${w.notes}</div>
-              </div>
-            ` : ''}
-            <div class="sessions-subgrid">
-              ${sessionsHtml}
-            </div>
-          </div>
-        </div>
-      `;
-    }).join('');
-
+    workoutLogState.allWorkouts = data.workouts || [];
+    workoutLogState.page = 1;
+    renderWorkoutsPage();
   } catch (err) {
     console.error('Error loading workouts list:', err);
   }
@@ -969,29 +1103,58 @@ function toggleWorkoutCard(id) {
 }
 
 /* ==========================================================================
-   5. Clinical Items Table Loader (33개 항목 전수)
+   5. Clinical Items Table Loader (전 항목 DB 동적 렌더링)
    ========================================================================== */
 async function loadClinicalItemsTable() {
+  const thead = document.getElementById('clinicalTableHead');
   const tbody = document.getElementById('clinicalTableBody');
+  const countEl = document.getElementById('tab-clinical-count');
   if (!tbody) return;
 
   try {
-    const res = await fetch('/api/clinical/items');
+    const res = await fetch('/api/clinical/items', { cache: 'no-store' });
     const data = await res.json();
     if (data.status !== 'success') return;
+
+    const dates = data.dates || [];
+    if (countEl && data.items) {
+      countEl.textContent = `(${data.items.length}개 항목)`;
+    }
+
+    if (thead && dates.length > 0) {
+      const dateHeaders = dates.map((d, idx) => {
+        if (idx === 0) return `<th>${d} (출발점)</th>`;
+        if (idx === dates.length - 1) return `<th style="color: var(--primary-light);">${d} (최신)</th>`;
+        return `<th>${d}</th>`;
+      }).join('');
+      thead.innerHTML = `
+        <tr>
+          <th>구분</th>
+          <th>검사항목</th>
+          ${dateHeaders}
+          <th>참고치 및 단위</th>
+          <th>판정 및 추이</th>
+        </tr>
+      `;
+    }
 
     tbody.innerHTML = data.items.map(item => {
       const isKpi = ['HbA1c (당화혈색소)', 'Glucose (혈당)', 'Triglyceride (중성지방)', 'Uric Acid (요산)', 'LDL-cholesterol (저밀도)', 'Creatinine (크레아티닌)'].includes(item.name);
       const rowClass = isKpi ? 'kpi-row' : '';
 
+      const dateCells = dates.map((d, idx) => {
+        const val = item.values[d] || '-';
+        if (idx === dates.length - 1) {
+          return `<td style="color: var(--primary-light); font-weight: 700;">${val}</td>`;
+        }
+        return `<td>${val}</td>`;
+      }).join('');
+
       return `
         <tr class="${rowClass}">
           <td><span class="status-tag tag-info" style="font-size:0.7rem;">${item.category}</span></td>
           <td class="highlight-val">${item.name}</td>
-          <td>${item.values['2026-02-23'] || '-'}</td>
-          <td>${item.values['2026-04-02'] || '-'}</td>
-          <td>${item.values['2026-05-19'] || '-'}</td>
-          <td style="color: var(--primary-light); font-weight: 700;">${item.values['2026-08-18'] || '-'}</td>
+          ${dateCells}
           <td><small>${item.reference} ${item.unit}</small></td>
           <td style="color: var(--text-muted); font-size: 0.8rem;">${item.evaluation || '-'}</td>
         </tr>
@@ -1005,32 +1168,69 @@ async function loadClinicalItemsTable() {
 
 
 /* ==========================================================================
-   Weekly Plan Tracker (이번 주 진행/예정 운동)
+   Weekly Plan Tracker (이번 주 진행/예정 운동 + 일자 박스 클릭 물 체크)
    ========================================================================== */
 const WEEKLY_STATUS_ICON = { done: '✅', missed: '❌', today: '👉', pending: '⏳', rest: '🌿', skipped: '▫️', legacy: '▫️' };
+let currentWeekOffset = 0;
+
+function changeWeekOffset(delta) {
+  currentWeekOffset = Math.min(0, currentWeekOffset + delta);
+  loadWeeklyPlan();
+}
+
+function resetWeekOffset() {
+  currentWeekOffset = 0;
+  loadWeeklyPlan();
+}
 
 async function loadWeeklyPlan() {
   const daysEl = document.getElementById('weekly-days');
   if (!daysEl) return;
   try {
-    const res = await fetch('/api/weekly-plan');
+    const res = await fetch(`/api/weekly-plan?offset=${currentWeekOffset}`, { cache: 'no-store' });
     const d = await res.json();
     if (d.status !== 'success') return;
+
+    const titleEl = document.getElementById('weekly-title');
+    if (titleEl) {
+      titleEl.textContent = d.week_offset === 0
+        ? '🗓️ 이번 주 운동 진행 · 예정'
+        : `🗓️ ${Math.abs(d.week_offset)}주 전 운동 · 수분 기록`;
+    }
+
+    const curBtn = document.getElementById('btn-week-current');
+    if (curBtn) curBtn.style.display = d.week_offset < 0 ? 'inline-flex' : 'none';
+    const nextBtn = document.getElementById('btn-week-next');
+    if (nextBtn) nextBtn.disabled = !d.can_next;
 
     document.getElementById('weekly-range').textContent =
       `${d.week_start} ~ ${d.week_end} · 누적 ${d.total_minutes}분 / ${d.total_kcal.toLocaleString()} kcal`;
     document.getElementById('weekly-next').textContent =
-      d.pre_plan ? `개정 루틴 시행 ${d.plan_start}(월)` : (d.next_up ? `다음: ${d.next_up.label}` : '이번 주 계획 완료');
+      d.week_offset < 0
+        ? '이전 주 기록 조회 (일자 클릭 시 물 2L+ 체크)'
+        : (d.pre_plan ? `개정 루틴 시행 ${d.plan_start}(월)` : (d.next_up ? `다음: ${d.next_up.label}` : '이번 주 계획 완료'));
 
     daysEl.innerHTML = d.days.map(day => {
       const items = day.items.map(it =>
-        `<div class="witem ${it.status}">${WEEKLY_STATUS_ICON[it.status] || ''} ${it.label}${it.optional ? ' (선택)' : ''}</div>`).join('');
+        `<div class="witem ${it.status}">${WEEKLY_STATUS_ICON[it.status] || ''} ${it.label}${(it.optional && it.status !== 'done') ? ' (선택)' : ''}</div>`).join('');
       const act = day.actual
-        ? `<div class="wday-actual">실적 ${day.actual.minutes}분 · ${day.actual.kcal}kcal${day.actual.strength ? ` · 근력 ${day.actual.strength}회` : ''}</div>`
+        ? `<div class="wday-actual">실적 ${day.actual.minutes}분 · ${day.actual.kcal}kcal</div>`
         : (day.is_past ? '<div class="wday-actual">기록 없음</div>' : '');
-      return `<div class="wday${day.is_today ? ' is-today' : ''}">
+      const squatBadge = day.squat
+        ? `<div class="wday-squat-badge" title="스쿼트 완료 (${day.squat.total_sets}세트 · ${day.squat.total_reps}회)">✅ 🏋️ 스쿼트 ${day.squat.label}</div>`
+        : '';
+      const calfBadge = day.calf
+        ? `<div class="wday-calf-badge" title="카프 레이즈 완료 (${day.calf.total_sets}세트 · ${day.calf.total_reps}회)">✅ 🦶 카프레이즈 ${day.calf.label}</div>`
+        : '';
+      const canWater = day.is_past || day.is_today;
+      const waterBtn = canWater
+        ? `<button type="button" class="wday-water-btn ${day.water_achieved ? 'achieved' : ''}" onclick="event.stopPropagation(); toggleWaterIntake('${day.date}')" title="${day.date} 물 2L+ 클릭 체크">${day.water_achieved ? '✅ 💧 2L+ 완료' : '💧 물 2L+ 체크'}</button>`
+        : '';
+      const boxCls = `wday${day.is_today ? ' is-today' : ''}${canWater ? ' clickable-water' : ''}${day.water_achieved ? ' water-done' : ''}`;
+      const boxClick = canWater ? `onclick="toggleWaterIntake('${day.date}')" title="박스 클릭 시 ${day.date} 물 2L+ 마시기 체크"` : '';
+      return `<div class="${boxCls}" ${boxClick}>
         <div class="wday-top"><span>${day.dow}</span><small>${day.date.slice(5)}</small></div>
-        <div class="wday-title">${day.title}</div>${items}${act}</div>`;
+        <div class="wday-title">${day.title}</div>${items}${act}${squatBadge}${calfBadge}${waterBtn}</div>`;
     }).join('');
 
     document.getElementById('weekly-guards').innerHTML = d.guards.map(g =>
@@ -1039,10 +1239,39 @@ async function loadWeeklyPlan() {
     const note = document.getElementById('weekly-note');
     if (note) {
       note.textContent = d.pre_plan
-        ? '※ 이번 주는 개정 루틴 시행 전이라 미이행 항목을 소급 평가하지 않습니다. 하체 근력은 종목명에 "근력"을 넣어 기록하면 집계됩니다.'
-        : '※ 하체 근력은 종목명에 "근력"을 넣어 기록하면 집계됩니다. 기준: HEALTH_GUIDE 개정 주간 배분.';
+        ? '※ 이번 주는 개정 루틴 시행 전이라 미이행 항목을 소급 평가하지 않습니다. 일자 박스를 클릭해 물 2L+ 여부를 체크할 수 있습니다.'
+        : '※ 일자 박스를 클릭하면 언제든 해당 날짜의 물 2L+ 섭취가 토글됩니다 (◀ 이전 주로 지나간 날도 체크 가능).';
     }
   } catch (e) {
     console.error('weekly plan load failed', e);
+  }
+}
+
+/* ==========================================================================
+   Water Intake (물 2L+ 일자별 원클릭 체크)
+   ========================================================================== */
+async function toggleWaterIntake(targetDate = null) {
+  try {
+    const payload = targetDate ? { date: targetDate } : {};
+    const res = await fetch('/api/water/toggle', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      cache: 'no-store',
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (data.status === 'success') {
+      const cached = (workoutLogState.allWorkouts || []).find(item => item.date === data.toggled_date);
+      if (cached) {
+        cached.water_achieved = data.toggled_achieved;
+      }
+      document.querySelectorAll(`.workout-water-pill[data-water-date="${data.toggled_date}"]`).forEach(el => {
+        el.classList.toggle('achieved', data.toggled_achieved);
+        el.textContent = data.toggled_achieved ? '✅💧 2L+' : '💧 2L+';
+      });
+      loadWeeklyPlan();
+    }
+  } catch (e) {
+    console.error('Failed to toggle water intake:', e);
   }
 }

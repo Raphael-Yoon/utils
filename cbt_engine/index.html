@@ -3648,7 +3648,7 @@ function renderHistoryView() {
             </span>
           </div>
           <div style="display:flex; gap:8px; align-items:center; flex-shrink:0; flex-wrap:wrap;">
-            <button class="btn btn-outline" style="padding:6px 12px; font-size:0.82rem; font-weight:600;" onclick="startExamFromHistory('${escapeHtml(grp.exam_id)}', '${escapeHtml(grp.category)}')">🚀 바로 응시</button>
+            <button class="btn btn-outline" style="padding:6px 12px; font-size:0.82rem; font-weight:600;" onclick="startExamFromHistory('${escapeHtml(grp.exam_id)}', '${escapeHtml(grp.category)}', '${escapeHtml(grp.exam_title)}')">🚀 바로 응시</button>
             <button class="btn btn-primary" style="padding:6px 14px; font-size:0.84rem; font-weight:600;" onclick="loadHistoryDetail(${latestItem.id})">🔍 최근 오답노트</button>
             ${hasHistory ? `<button class="btn" id="btn_toggle_${safeKey}" style="background:var(--bg-subtle); border:1px solid var(--border-color); color:var(--text-main); padding:6px 12px; font-size:0.84rem; font-weight:600;" onclick="toggleHistoryGroup('${safeKey}', ${grp.attempts.length - 1})">▼ 이전 기록 (${grp.attempts.length - 1})</button>` : ''}
             <button class="btn" style="background:rgba(239, 68, 68, 0.15); border:1px solid rgba(239, 68, 68, 0.3); color:var(--accent-danger); padding:6px 10px; font-size:0.8rem;" onclick="deleteHistoryItem(${latestItem.id})" title="최근 응시 이력 삭제">🗑️</button>
@@ -3815,18 +3815,50 @@ function renderCategoryLockModalList() {
   listEl.innerHTML = html;
 }
 
-function startExamFromHistory(examId, category) {
+function startExamFromHistory(examId, category, examTitle = '') {
   switchDashboardTab('exam');
+
+  // exam_id(파일명/ID) 또는 exam_title로 examList에서 실제 시험 객체 매칭
+  const normId = String(examId || '').trim();
+  const normBase = normId.replace(/^\/exams\//, '').replace(/\.json$/i, '');
+  let matchedExam = null;
+  if (typeof examList !== 'undefined' && Array.isArray(examList)) {
+    matchedExam = examList.find(ex => {
+      const exPath = String(ex.path || (ex.filename ? `/exams/${ex.filename}` : ''));
+      const exFile = String(ex.filename || '');
+      const exBase = exFile.replace(/\.json$/i, '');
+      return (
+        (normId && (exPath === normId || exFile === normId || ex.exam_id === normId)) ||
+        (normBase && exBase === normBase) ||
+        (examTitle && ex.title === examTitle)
+      );
+    }) || null;
+  }
+
+  const resolvedCategory = category || (matchedExam ? (matchedExam.category || '기타') : '');
   const catSel = document.getElementById('categorySelect');
-  if (catSel && category) {
-    catSel.value = category;
+  if (catSel && resolvedCategory) {
+    catSel.value = resolvedCategory;
     if (typeof onCategoryChange === 'function') onCategoryChange();
   }
+
   const examSel = document.getElementById('examSelect');
-  if (examSel && examId) {
-    examSel.value = examId;
+  if (examSel) {
+    const targetValue = matchedExam
+      ? (matchedExam.path || `/exams/${matchedExam.filename}`)
+      : normId;
+    const opts = Array.from(examSel.options || []);
+    const matchedOpt = opts.find(o =>
+      o.value === targetValue ||
+      (normId && o.value === `/exams/${normId}`) ||
+      (normBase && o.value.replace(/^\/exams\//, '').replace(/\.json$/i, '') === normBase)
+    );
+    if (matchedOpt) {
+      examSel.value = matchedOpt.value;
+    }
     if (typeof updateRulesUI === 'function') updateRulesUI();
   }
+
   const btnStart = document.getElementById('btnStartExam');
   if (btnStart) {
     btnStart.scrollIntoView({ behavior: 'smooth', block: 'center' });

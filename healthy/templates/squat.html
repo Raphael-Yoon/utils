@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>홈트 가이드 · 바람길</title>
+
+  <meta name="description" content="바람길 맞춤형 홈트 호흡·템포 가이드 (90도 2cm 펄스 스쿼트 & 식후 혈당 방어 카프 레이즈)">
+  <meta name="theme-color" content="#10B981">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20261129d">
+  <link rel="stylesheet" href="/static/css/squat.css?v=20261129d">
+</head>
+<body class="squat-page">
+  <div class="squat-container">
+
+    <!-- Top Navigation Bar -->
+    <header class="squat-header">
+      <a href="/" class="back-btn" aria-label="바람길 대시보드로 돌아가기">
+        <span>←</span>
+        <span>대시보드</span>
+      </a>
+      <div class="squat-brand">
+        <span class="squat-brand-title" id="header-title">🏋️ 홈트 가이드</span>
+      </div>
+      <div class="audio-toggles">
+        <button type="button" class="icon-toggle-btn" id="btn-toggle-voice" title="음성 코칭 켜기/끄기" aria-pressed="false">
+          <span class="toggle-icon">🗣️</span>
+          <span class="toggle-label">음성</span>
+        </button>
+        <button type="button" class="icon-toggle-btn active" id="btn-toggle-beep" title="효과음 켜기/끄기" aria-pressed="true">
+          <span class="toggle-icon">🔔</span>
+          <span class="toggle-label">비프</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Exercise Switcher Tabs -->
+    <nav class="exercise-tabs" role="tablist" aria-label="홈트 종목 선택">
+      <button type="button" class="exercise-tab active" role="tab" aria-selected="true" data-exercise="squat" id="tab-squat">
+        <span>🏋️ 스쿼트</span>
+        <small>90° 2cm 펄스</small>
+      </button>
+      <button type="button" class="exercise-tab" role="tab" aria-selected="false" data-exercise="calf" id="tab-calf">
+        <span>🦶 카프 레이즈</span>
+        <small>식후 혈당 방어</small>
+      </button>
+    </nav>
+
+    <!-- Main Coaching Stage -->
+    <main class="glass-panel coaching-stage phase-idle" id="coaching-stage">
+
+      <!-- Active Mode Chip -->
+      <div class="mode-indicator-row">
+        <span class="mode-chip" id="mode-chip">🔥 90° 2cm 펄스 홀드 (6회 × 6세트)</span>
+      </div>
+
+      <!-- Set & Rep Progress Header -->
+      <div class="stage-status-bar">
+        <div class="status-metric">
+          <span class="metric-label">SET</span>
+          <span class="metric-value"><strong id="display-set">1</strong><span class="metric-total"> / <span id="display-total-sets">6</span></span></span>
+        </div>
+        <div class="set-dots" id="set-dots" aria-label="세트 진행 상태"></div>
+        <div class="status-metric">
+          <span class="metric-label">REP</span>
+          <span class="metric-value"><strong id="display-rep">0</strong><span class="metric-total"> / <span id="display-total-reps">6</span></span></span>
+        </div>
+      </div>
+
+      <!-- Central Circular Timer & Breath Ring -->
+      <div class="ring-stage">
+        <div class="breath-aura" id="breath-aura"></div>
+        <svg class="progress-ring" viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="ring-track" cx="120" cy="120" r="104" />
+          <circle class="ring-fill" id="ring-fill" cx="120" cy="120" r="104" />
+        </svg>
+
+        <div class="ring-center">
+          <!-- Minimal Exercise Silhouette Indicator -->
+          <svg class="squat-figure" id="squat-figure" viewBox="0 0 80 88" aria-hidden="true">
+            <line x1="12" y1="82" x2="68" y2="82" stroke="rgba(148,163,184,0.3)" stroke-width="2" stroke-linecap="round"/>
+            <g id="figure-group">
+              <circle id="fig-head" cx="44" cy="16" r="7" fill="currentColor" />
+              <line id="fig-torso" x1="44" y1="24" x2="40" y2="48" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+              <line id="fig-arm" x1="43" y1="28" x2="58" y2="38" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+              <line id="fig-thigh" x1="40" y1="48" x2="45" y2="64" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+              <line id="fig-shin" x1="45" y1="64" x2="43" y2="80" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+              <line id="fig-foot" x1="41" y1="80" x2="51" y2="80" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+          </svg>
+
+          <div class="phase-badge" id="phase-badge">대기 중</div>
+          <div class="phase-timer" id="phase-timer">READY</div>
+          <div class="breath-cue" id="breath-cue">90° 앉기 ➔ 2cm 올림 2초 ➔ 2cm 내림 2초 (×6회)</div>
+        </div>
+      </div>
+
+      <!-- Rest Quick Actions (visible only during rest) -->
+      <div class="rest-actions" id="rest-actions" hidden>
+        <button type="button" class="pill-btn" id="btn-rest-plus15">+15초 추가</button>
+        <button type="button" class="pill-btn rest-skip-btn" id="btn-rest-skip">휴식 건너뛰기 ▶</button>
+      </div>
+
+      <!-- Completion Summary (visible only when done) -->
+      <div class="done-summary" id="done-summary" hidden>
+        <div class="done-stats">
+          <div class="done-stat-item">
+            <span class="done-stat-label">완료 세트</span>
+            <strong id="done-sets">6세트</strong>
+          </div>
+          <div class="done-stat-item">
+            <span class="done-stat-label">총 반복</span>
+            <strong id="done-reps">36회</strong>
+          </div>
+          <div class="done-stat-item">
+            <span class="done-stat-label">총 소요시간</span>
+            <strong id="done-elapsed">00:00</strong>
+          </div>
+        </div>
+        <p class="done-tip" id="done-tip">💧 수고하셨습니다! 운동 후 미온수 한 컵과 가벼운 햄스트링·종아리 스트레칭을 권장합니다.</p>
+        <div class="done-save-row" id="done-save-row">
+          <span class="done-save-status" id="done-save-status">💾 운동기록 저장 중...</span>
+          <div class="done-save-actions">
+            <button type="button" class="pill-btn done-undo-btn" id="btn-undo-save" hidden>기록 취소</button>
+            <a href="/" class="pill-btn done-dash-link">대시보드에서 확인 →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Control Buttons -->
+      <div class="control-bar">
+        <button type="button" class="ctrl-btn ctrl-secondary" id="btn-reset" title="처음으로 리셋">
+          ↺ 리셋
+        </button>
+        <button type="button" class="ctrl-btn ctrl-primary" id="btn-start-pause">
+          ▶ 시작하기
+        </button>
+      </div>
+
+      <!-- Overall Session Progress Bar -->
+      <div class="session-progress-wrap">
+        <div class="session-progress-meta">
+          <span id="session-progress-label">전체 진행률 0%</span>
+          <span id="session-elapsed-label">00:00</span>
+        </div>
+        <div class="session-progress-track">
+          <div class="session-progress-bar" id="session-progress-bar"></div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Presets & Settings Accordion Card -->
+    <section class="glass-panel settings-card" aria-label="운동 방식 및 템포 설정">
+      <div class="settings-header">
+        <div>
+          <h2 id="settings-title">⚙️ 스쿼트 방식 &amp; 템포 설정</h2>
+          <p id="settings-summary-text">6세트 × 6회 · 90° 앉기 3초 / 2cm 올림 2초 / 2cm 내림 2초 · 휴식 30초</p>
+        </div>
+        <button type="button" class="pill-btn" id="btn-toggle-settings" aria-expanded="false">세부 조정 ▾</button>
+      </div>
+
+      <!-- Quick Presets: Squat -->
+      <div class="preset-grid" id="presets-squat" role="group" aria-label="스쿼트 프리셋">
+        <button type="button" class="preset-btn active" data-preset="pulse90">
+          <span class="preset-title">🔥 90° 2cm 펄스 홀드</span>
+          <span class="preset-sub">6세트 × 6회 · 2초/2초 버티기</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="standard">
+          <span class="preset-title">표준 얕은 스쿼트</span>
+          <span class="preset-sub">3세트 × 12회 · 3-1-2초</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="chair">
+          <span class="preset-title">의자 스쿼트 (입문)</span>
+          <span class="preset-sub">2세트 × 10회 · 3-1-2초</span>
+        </button>
+      </div>
+
+      <!-- Quick Presets: Calf Raise -->
+      <div class="preset-grid preset-grid-2" id="presets-calf" role="group" aria-label="카프 레이즈 프리셋" hidden>
+        <button type="button" class="preset-btn" data-preset="calf_standard">
+          <span class="preset-title">🦶 식후 혈당 방어 (표준)</span>
+          <span class="preset-sub">3세트 × 15회 · 올림 2 / 정지 1 / 내림 3초</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="calf_focus">
+          <span class="preset-title">🔥 종아리 집중 (고반복)</span>
+          <span class="preset-sub">3세트 × 20회 · 올림 2 / 정지 1 / 내림 3초</span>
+        </button>
+      </div>
+
+      <!-- Collapsible Fine-Tuning Steppers -->
+      <div class="steppers-panel" id="steppers-panel" hidden>
+        <div class="stepper-grid">
+          <div class="stepper-item">
+            <span class="stepper-label">세트 수</span>
+            <div class="stepper-ctrl">
+              <button type="button" class="step-btn" data-field="sets" data-delta="-1">−</button>
+              <strong id="val-sets">6</strong>
+              <button type="button" class="step-btn" data-field="sets" data-delta="1">+</button>
+            </div>
+          </div>
+          <div class="stepper-item">
+            <span class="stepper-label" id="lbl-reps">세트당 반복 횟수</span>
+            <div class="stepper-ctrl">
+              <button type="button" class="step-btn" data-field="reps" data-delta="-1">−</button>
+              <strong id="val-reps">6</strong>
+              <button type="button" class="step-btn" data-field="reps" data-delta="1">+</button>
+            </div>
+          </div>
+          <div class="stepper-item">
+            <span class="stepper-label" id="lbl-downSec">90° 앉기 준비(초)</span>
+            <div class="stepper-ctrl">
+              <button type="button" class="step-btn" data-field="downSec" data-delta="-1">−</button>
+              <strong id="val-downSec">3</strong>
+              <button type="button" class="step-btn" data-field="downSec" data-delta="1">+</button>
+            </div>
+          </div>
+          <div class="stepper-item">
+            <span class="stepper-label" id="lbl-holdSec">2cm 올림 버티기(초)</span>
+            <div class="stepper-ctrl">
+              <button type="button" class="step-btn" data-field="holdSec" data-delta="-1">−</button>
+              <strong id="val-holdSec">2</strong>
+              <button type="button" class="step-btn" data-field="holdSec" data-delta="1">+</button>
+            </div>
+          </div>
+          <div class="stepper-item">
+            <span class="stepper-label" id="lbl-upSec">2cm 내림 버티기(초)</span>
+            <div class="stepper-ctrl">
+              <button type="button" class="step-btn" data-field="upSec" data-delta="-1">−</button>
+              <strong id="val-upSec">2</strong>
+              <button type="button" class="step-btn" data-field="upSec" data-delta="1">+</button>
+            </div>
+          </div>
+          <div class="stepper-item">
+            <span class="stepper-label">세트 간 휴식(초)</span>
+            <div class="stepper-ctrl">
+              <button type="button" class="step-btn" data-field="restSec" data-delta="-10">−</button>
+              <strong id="val-restSec">30</strong>
+              <button type="button" class="step-btn" data-field="restSec" data-delta="10">+</button>
+            </div>
+          </div>
+        </div>
+        <p class="stepper-note">※ 설정 변경은 자동 저장되며, 대기 상태 또는 리셋 시 즉시 반영됩니다.</p>
+      </div>
+    </section>
+
+    <!-- Clinical Safety Callout: Squat -->
+    <section class="glass-panel safety-strip" id="safety-squat" aria-label="스쿼트 임상 안전 수칙">
+      <div class="safety-item safety-valsalva">
+        <span class="safety-icon">💨</span>
+        <div>
+          <strong>버티기 중 숨 참기(발살바) 금지</strong>
+          <p>2초 버티는 동안 숨을 멈추지 말고 입으로 <em>"후—"</em> 가늘게 내쉬며 호흡을 이어가세요. (뇌압·혈압 급상승 방지)</p>
+        </div>
+      </div>
+      <div class="safety-item safety-knee">
+        <span class="safety-icon">🦵</span>
+        <div>
+          <strong>무릎 정렬 &amp; 통증 즉시 중단</strong>
+          <p>무릎이 발끝 방향을 유지하세요. 90°에서 무릎 앞쪽이 시리거나 걸리면 60~70°로 얕게 조절하거나 즉시 중단합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clinical Safety Callout: Calf Raise -->
+    <section class="glass-panel safety-strip" id="safety-calf" aria-label="카프 레이즈 임상 안전 수칙" hidden>
+      <div class="safety-item safety-knee">
+        <span class="safety-icon">🩸</span>
+        <div>
+          <strong>식후 10~15분 골든타임</strong>
+          <p>식사 후 3~5분 카프 레이즈는 종아리(가자미근)가 포도당을 빠르게 소비해 식후 혈당 스파이크 완화에 탁월합니다.</p>
+        </div>
+      </div>
+      <div class="safety-item safety-valsalva">
+        <span class="safety-icon">🧱</span>
+        <div>
+          <strong>벽·의자 지지 &amp; 천천히 내리기</strong>
+          <p>균형을 위해 벽이나 의자를 살짝 짚고, 뒤꿈치를 쿵 떨어뜨리지 말고 <em>3초간 천천히</em> 내려 아킬레스건을 보호하세요.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="/static/js/squat.js?v=20261130a"></script>
+</body>
+</html>

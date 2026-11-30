@@ -206,8 +206,8 @@ def migrate_blood_lab(db) -> Dict[str, int]:
     db.execute("DELETE FROM clinical_lab_items")
     db.execute("DELETE FROM clinical_lab_results")
 
-    # 4개 검사 일자 및 마스터 KPI 정의
-    exam_dates = ["2026-02-23", "2026-04-02", "2026-05-19", "2026-08-18"]
+    # 5개 검사 일자 및 마스터 KPI 정의
+    exam_dates = ["2026-02-23", "2026-04-02", "2026-05-19", "2026-08-18", "2026-11-17"]
     exam_master = {
         "2026-02-23": {
             "hba1c": 6.1, "glucose": 117, "tg": 217, "ldl": 105, "uric": 7.30,
@@ -228,6 +228,11 @@ def migrate_blood_lab(db) -> Dict[str, int]:
             "hba1c": 5.7, "glucose": 111, "tg": 157, "ldl": 74, "uric": 7.81,
             "ast": 22, "alt": 20, "cr": 0.91, "egfr": None,
             "notes": "당화혈색소 5.7% 최저치 경신, TG 157 대폭 개선(유산소 효과), 요산 7.81 재상승으로 수분 관리 필요",
+        },
+        "2026-11-17": {
+            "hba1c": 5.9, "glucose": 93, "tg": 186, "ldl": 72, "uric": 7.51,
+            "ast": 28, "alt": 29, "cr": 0.82, "egfr": None,
+            "notes": "공복혈당 93mg/dL 정상 진입, LDL 72 역대 최저치, 크레아티닌 0.82 역대 최저치(신장 최상), 요산 7.51 하향 전환, 당화혈색소 5.9% 안전권",
         },
     }
 
@@ -258,9 +263,9 @@ def migrate_blood_lab(db) -> Dict[str, int]:
         )
 
     # 2) clinical_lab_items 등록 (엑셀의 모든 항목 무손실 보존)
-    # 엑셀 헤더: row 3 -> ('구분', '검사항목', '2026-02-23', '2026-04-02', '2026-05-19', '2026-08-18 (최신)', '참고치', '단위', '판정 및 추이')
+    # 엑셀 헤더: row 4 -> ('구분', '검사항목', '2026-02-23', '2026-04-02', '2026-05-19', '2026-08-18', '2026-11-17 (최신)', '참고치', '단위', '판정 및 추이')
     item_count = 0
-    date_cols = [2, 3, 4, 5]  # 0-indexed: col 2=2026-02-23, col 3=2026-04-02, col 4=2026-05-19, col 5=2026-08-18
+    date_cols = [2, 3, 4, 5, 6]  # 0-indexed: col 2=2026-02-23, col 3=2026-04-02, col 4=2026-05-19, col 5=2026-08-18, col 6=2026-11-17
 
     for r_idx, row in enumerate(ws.iter_rows(values_only=True)):
         if r_idx < 4:
@@ -270,9 +275,9 @@ def migrate_blood_lab(db) -> Dict[str, int]:
         if not item_name:
             continue
 
-        ref_range = str(row[6]) if row[6] is not None else ""
-        unit = str(row[7]) if row[7] is not None else ""
-        evaluation = str(row[8]) if row[8] is not None else ""
+        ref_range = str(row[7]) if row[7] is not None else ""
+        unit = str(row[8]) if row[8] is not None else ""
+        evaluation = str(row[9]) if row[9] is not None else ""
 
         for d_idx, c_idx in enumerate(date_cols):
             exam_date = exam_dates[d_idx]
@@ -362,6 +367,149 @@ def verify_migration(db):
     print("=" * 50 + "\n")
 
 
+def _collect_water_logs() -> Dict[str, Dict[str, Any]]:
+    """cowork/utils 양쪽 DB 및 water_logs.json에서 물 마시기(2L+) 이력을 무손실 병합 수집"""
+    import sqlite3
+    workspace_dir = _BASE_DIR.parent.parent
+    utils_healthy_dir = workspace_dir / "utils" / "healthy"
+    merged: Dict[str, Dict[str, Any]] = {}
+
+    for json_path in [_BASE_DIR / "water_logs.json", utils_healthy_dir / "water_logs.json"]:
+        if json_path.exists():
+            try:
+                with open(json_path, "r", encoding="utf-8") as f:
+                    items = json.load(f)
+                if isinstance(items, dict):
+                    for d_str, val in items.items():
+                        ts = val.get("updated_at", "") if isinstance(val, dict) else ""
+                        ach = int(val.get("is_achieved", 1)) if isinstance(val, dict) else int(bool(val))
+                        prev = merged.get(d_str)
+                        if not prev or ts >= prev["updated_at"]:
+                            merged[d_str] = {"is_achieved": ach, "updated_at": ts}
+            except Exception:
+                pass
+
+    for db_path in [_BASE_DIR / "healthy.db", utils_healthy_dir / "healthy.db"]:
+        if db_path.exists():
+            try:
+                conn = sqlite3.connect(str(db_path))
+                exists = conn.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='water_intake'").fetchone()
+                if exists:
+                    for row in conn.execute("SELECT intake_date, is_achieved, updated_at FROM water_intake").fetchall():
+                        d_str = str(row[0])[:10]
+                        ach = int(row[1])
+                        ts = str(row[2] or "")
+                        prev = merged.get(d_str)
+                        if not prev or ts >= prev["updated_at"]:
+                            merged[d_str] = {"is_achieved": ach, "updated_at": ts}
+                conn.close()
+            except Exception:
+                pass
+
+    return merged
+
+
+def _restore_water_logs(db, merged: Dict[str, Dict[str, Any]]):
+    """병합된 물 마시기 이력을 대상 DB에 무손실 복원"""
+    if not merged:
+        return
+    from datetime import datetime
+    now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    for d_str, info in sorted(merged.items()):
+        ts = info["updated_at"] or now_str
+        existing = db.execute("SELECT id FROM water_intake WHERE intake_date = ?", (d_str,)).fetchone()
+        if existing:
+            db.execute(
+                "UPDATE water_intake SET is_achieved = ?, updated_at = ? WHERE intake_date = ?",
+                (info["is_achieved"], ts, d_str),
+            )
+        else:
+            db.execute(
+                "INSERT INTO water_intake (intake_date, is_achieved, updated_at) VALUES (?, ?, ?)",
+                (d_str, info["is_achieved"], ts),
+            )
+    db.commit()
+
+
+def _collect_squat_logs() -> List[Dict[str, Any]]:
+    """cowork/utils 양쪽 DB 및 squat_logs.json에서 스쿼트/카프레이즈 이력을 무손실 병합 수집"""
+    import sqlite3
+    workspace_dir = _BASE_DIR.parent.parent
+    utils_healthy_dir = workspace_dir / "utils" / "healthy"
+    dedup: Dict[tuple, Dict[str, Any]] = {}
+
+    def _add(item: Dict[str, Any]):
+        log_date = str(item.get("log_date") or "")[:10]
+        if not log_date:
+            return
+        mode = str(item.get("mode") or "pulse")
+        sets = int(item.get("sets") or 0)
+        reps = int(item.get("reps") or 0)
+        total_reps = int(item.get("total_reps") or (sets * reps))
+        dur = int(item.get("duration_seconds") or 0)
+        created_at = str(item.get("created_at") or "")
+        key = (log_date, mode, sets, reps, dur, created_at)
+        dedup[key] = {
+            "log_date": log_date,
+            "mode": mode,
+            "sets": sets,
+            "reps": reps,
+            "total_reps": total_reps,
+            "duration_seconds": dur,
+            "created_at": created_at,
+        }
+
+    for json_path in [_BASE_DIR / "squat_logs.json", utils_healthy_dir / "squat_logs.json"]:
+        if json_path.exists():
+            try:
+                with open(json_path, "r", encoding="utf-8") as f:
+                    items = json.load(f)
+                if isinstance(items, list):
+                    for it in items:
+                        if isinstance(it, dict):
+                            _add(it)
+            except Exception:
+                pass
+
+    for db_path in [_BASE_DIR / "healthy.db", utils_healthy_dir / "healthy.db"]:
+        if db_path.exists():
+            try:
+                conn = sqlite3.connect(str(db_path))
+                exists = conn.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='squat_logs'").fetchone()
+                if exists:
+                    for row in conn.execute(
+                        "SELECT log_date, mode, sets, reps, total_reps, duration_seconds, created_at FROM squat_logs"
+                    ).fetchall():
+                        _add({
+                            "log_date": row[0], "mode": row[1], "sets": row[2],
+                            "reps": row[3], "total_reps": row[4],
+                            "duration_seconds": row[5], "created_at": row[6],
+                        })
+                conn.close()
+            except Exception:
+                pass
+
+    return sorted(dedup.values(), key=lambda x: (x["log_date"], x["created_at"]))
+
+
+def _restore_squat_logs(db, logs: List[Dict[str, Any]]):
+    """병합된 스쿼트/카프레이즈 이력을 대상 DB에 무손실 복원"""
+    if not logs:
+        return
+    for it in logs:
+        existing = db.execute(
+            "SELECT id FROM squat_logs WHERE log_date = ? AND mode = ? AND sets = ? AND reps = ? AND created_at = ?",
+            (it["log_date"], it["mode"], it["sets"], it["reps"], it["created_at"]),
+        ).fetchone()
+        if not existing:
+            db.execute(
+                "INSERT INTO squat_logs (log_date, mode, sets, reps, total_reps, duration_seconds, created_at) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (it["log_date"], it["mode"], it["sets"], it["reps"], it["total_reps"], it["duration_seconds"], it["created_at"]),
+            )
+    db.commit()
+
+
 def run_migration():
     """마이그레이션 전체 프로세스 실행 (운영용 MySQL + 개발서버용 SQLite healthy.db 동시 무손실 생성)"""
     from db_config import (
@@ -370,6 +518,8 @@ def run_migration():
     )
 
     print(f"\n🚀 [바람길 전사 DB 마이그레이션 개시 (활성 엔진: {DB_TYPE})]")
+    merged_water = _collect_water_logs()
+    merged_squat = _collect_squat_logs()
 
     # 1. 운영 데이터베이스 (MySQL: healthy) 마이그레이션
     print("\n--- [1/2] 운영 데이터베이스 (MySQL: healthy) 마이그레이션 ---")
@@ -378,6 +528,8 @@ def run_migration():
         with get_mysql_connection() as mysql_db:
             migrate_workouts(mysql_db)
             migrate_blood_lab(mysql_db)
+            _restore_water_logs(mysql_db, merged_water)
+            _restore_squat_logs(mysql_db, merged_squat)
             verify_migration(mysql_db)
         print("✅ MySQL 'healthy' 데이터베이스 마이그레이션 완료!")
     except Exception as e:
@@ -389,6 +541,8 @@ def run_migration():
     with get_sqlite_connection() as sqlite_db:
         migrate_workouts(sqlite_db)
         migrate_blood_lab(sqlite_db)
+        _restore_water_logs(sqlite_db, merged_water)
+        _restore_squat_logs(sqlite_db, merged_squat)
         verify_migration(sqlite_db)
     print("✅ 개발서버용 SQLite 'healthy.db' 마이그레이션 완료!")
 
@@ -397,8 +551,14 @@ def run_migration():
     import shutil
     workspace_dir = _BASE_DIR.parent.parent
     utils_healthy_dir = workspace_dir / "utils" / "healthy"
-    if utils_healthy_dir.exists() and utils_healthy_dir != _BASE_DIR:
-        for sync_file in ["workouts.json", "운동기록.md", "healthy.db", "혈액수치.xlsx"]:
+    if merged_water:
+        with open(_BASE_DIR / "water_logs.json", "w", encoding="utf-8") as f:
+            json.dump(merged_water, f, ensure_ascii=False, indent=2)
+    if merged_squat:
+        with open(_BASE_DIR / "squat_logs.json", "w", encoding="utf-8") as f:
+            json.dump(merged_squat, f, ensure_ascii=False, indent=2)
+    if utils_healthy_dir.exists():
+        for sync_file in ["workouts.json", "운동기록.md", "healthy.db", "혈액수치.xlsx", "복용약물.md", "건강관리_종합대시보드.md", "water_logs.json", "squat_logs.json"]:
             src_path = _BASE_DIR / sync_file
             dst_path = utils_healthy_dir / sync_file
             if src_path.exists():

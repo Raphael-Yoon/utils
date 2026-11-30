@@ -357,6 +357,28 @@ def init_sqlite_db(db_path: Optional[str] = None):
                 FOREIGN KEY (exam_date) REFERENCES clinical_lab_results(exam_date) ON DELETE CASCADE
             );
         """)
+
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS water_intake (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                intake_date DATE NOT NULL UNIQUE,
+                is_achieved INTEGER DEFAULT 1,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            );
+        """)
+
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS squat_logs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                log_date DATE NOT NULL,
+                mode TEXT DEFAULT 'pulse',
+                sets INTEGER DEFAULT 6,
+                reps INTEGER DEFAULT 6,
+                total_reps INTEGER DEFAULT 36,
+                duration_seconds INTEGER DEFAULT 0,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            );
+        """)
         db.commit()
 
 
@@ -474,6 +496,28 @@ def init_mysql_db():
                 unit VARCHAR(20),
                 evaluation TEXT,
                 INDEX idx_exam_date (exam_date)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        """)
+
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS water_intake (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                intake_date DATE NOT NULL UNIQUE,
+                is_achieved INT DEFAULT 1,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        """)
+
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS squat_logs (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                log_date DATE NOT NULL,
+                mode VARCHAR(32) DEFAULT 'pulse',
+                sets INT DEFAULT 6,
+                reps INT DEFAULT 6,
+                total_reps INT DEFAULT 36,
+                duration_seconds INT DEFAULT 0,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         """)
     conn.close()

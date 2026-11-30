@@ -24,6 +24,29 @@ app = Flask(
 app.config["JSON_AS_ASCII"] = False
 
 
+@app.after_request
+def add_no_cache_headers(response):
+    """API 및 대시보드 뷰에 브라우저 캐시 방지 헤더 적용 (DB 실시간 반영 보장)"""
+    if request.path.startswith("/api/") or request.path in ("/", "/squat"):
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
+    return response
+
+
+def _next_quarterly_exam(latest_exam_val) -> date:
+    """최신 피검사 일자 기준 13주(91일) 후 차기 정기검진 예정일 산출 (2026-11-17 ➔ 2027-02-16 화)"""
+    if not latest_exam_val:
+        return date(2027, 2, 16)
+    if isinstance(latest_exam_val, str):
+        ed = datetime.strptime(latest_exam_val[:10], "%Y-%m-%d").date()
+    elif isinstance(latest_exam_val, datetime):
+        ed = latest_exam_val.date()
+    else:
+        ed = latest_exam_val
+    return ed + timedelta(days=91)
+
+
 def _get_max_workout_date(db) -> date:
     """최신 운동 기록 일자를 date 객체로 반환"""
     cur = db.execute("SELECT MAX(workout_date) FROM workouts")
@@ -40,6 +63,12 @@ def _get_max_workout_date(db) -> date:
 def index():
     """메인 대시보드 뷰"""
     return render_template("index.html")
+
+
+@app.route("/squat")
+def squat_guide():
+    """모바일 운동용 스쿼트 호흡·템포 가이드 뷰"""
+    return render_template("squat.html")
 
 
 @app.route("/manifest.json")
@@ -111,16 +140,7 @@ def api_summary():
         )
         total_stats = cur.fetchone()
 
-        # 4. 다음 분기 피검사 D-Day (11월 중순 예정: 2026-11-17 기준)
-        target_exam_date = date(2026, 11, 17)
-        latest_date_str = str(total_stats[5]) if total_stats and total_stats[5] else datetime.now().strftime("%Y-%m-%d")
-        try:
-            curr_d = datetime.strptime(str(latest_date_str)[:10], "%Y-%m-%d").date()
-        except Exception:
-            curr_d = date.today()
-        d_day = (target_exam_date - curr_d).days
-
-        # 최신 혈액검사 KPI
+        # 4. 최신 혈액검사 KPI 및 차기 분기 피검사 D-Day 동적 계산 (+3개월)
         cur = db.execute(
             """
             SELECT exam_date, hba1c_pct, triglyceride_mgdl, uric_acid_mgdl, ldl_mgdl, fasting_glucose
@@ -131,7 +151,10 @@ def api_summary():
         )
         latest_clinical = cur.fetchone()
 
-        # 5. 최신 기상 공복혈당 (일상 자가 측정치)
+        target_exam_date = _next_quarterly_exam(latest_clinical[0] if latest_clinical else None)
+        d_day = (target_exam_date - date.today()).days
+
+        # 5. 최신 공복혈당 (일상 자가 측정 vs 병원 정기검진 중 가장 최신 일자 기준)
         cur = db.execute(
             """
             SELECT workout_date, morning_fasting_blood_sugar
@@ -142,10 +165,23 @@ def api_summary():
             """
         )
         latest_fbs_row = cur.fetchone()
-        latest_fbs = {
-            "date": str(latest_fbs_row[0]),
-            "glucose": int(latest_fbs_row[1])
-        } if latest_fbs_row else None
+        self_date = str(latest_fbs_row[0])[:10] if latest_fbs_row else ""
+        clin_date = str(latest_clinical[0])[:10] if latest_clinical and latest_clinical[5] is not None else ""
+
+        if clin_date and clin_date >= self_date:
+            latest_fbs = {
+                "date": clin_date,
+                "glucose": int(latest_clinical[5]),
+                "source": "검진",
+            }
+        elif latest_fbs_row:
+            latest_fbs = {
+                "date": self_date,
+                "glucose": int(latest_fbs_row[1]),
+                "source": "측정",
+            }
+        else:
+            latest_fbs = None
 
         muscle_delta = (
             round(float(latest_body[2]) - float(prev_body[1]), 2)
@@ -158,18 +194,33 @@ def api_summary():
             else 0.0
         )
 
+        w_kg = float(latest_body[1]) if latest_body and latest_body[1] else 0.0
+        m_kg = float(latest_body[2]) if latest_body and latest_body[2] else 0.0
+        muscle_pct = round((m_kg / w_kg) * 100, 1) if w_kg > 0 else 0.0
+        if m_kg >= 35.0:
+            muscle_status_text = f"사수 완료 (근육율 {muscle_pct}%)"
+            is_muscle_ok = True
+        elif muscle_pct >= 42.0:
+            muscle_status_text = f"린매스 양호 (근육율 {muscle_pct}%)"
+            is_muscle_ok = True
+        else:
+            muscle_status_text = "관리 요망"
+            is_muscle_ok = False
+
         return jsonify({
             "status": "success",
             "db_engine": DB_TYPE,
             "fasting_blood_sugar": latest_fbs,
             "body": {
                 "date": str(latest_body[0]) if latest_body else None,
-                "weight_kg": float(latest_body[1]) if latest_body else 0,
-                "skeletal_muscle_kg": float(latest_body[2]) if latest_body else 0,
+                "weight_kg": w_kg,
+                "skeletal_muscle_kg": m_kg,
                 "body_fat_pct": float(latest_body[3]) if latest_body else 0,
-                "body_fat_kg": round(float(latest_body[1]) * (float(latest_body[3]) / 100.0), 2) if latest_body and latest_body[1] and latest_body[3] else 0.0,
+                "body_fat_kg": round(w_kg * (float(latest_body[3]) / 100.0), 2) if latest_body and w_kg and latest_body[3] else 0.0,
                 "bmi": float(latest_body[4]) if latest_body else 0,
-                "muscle_line_status": "사수 완료 (+0.1kg 여유)" if latest_body and float(latest_body[2]) >= 35.0 else "관리 요망",
+                "muscle_line_status": muscle_status_text,
+                "is_muscle_ok": is_muscle_ok,
+                "muscle_pct": muscle_pct,
                 "muscle_delta": muscle_delta,
                 "weight_delta": weight_delta,
                 "notes": latest_body[6] if latest_body else "",
@@ -388,6 +439,14 @@ def api_workouts():
         elif sport in ("walking", "걷기"):
             sport_filter = "AND (s.sport_type LIKE '%걷기%' OR s.sport_type LIKE '%Walking%')"
 
+        # 물 섭취 달성 날짜 사전 조회
+        _ensure_water_table(db)
+        w_intake_rows = db.execute("SELECT intake_date FROM water_intake WHERE is_achieved = 1").fetchall()
+        water_done_set = {str(r[0])[:10] for r in w_intake_rows}
+
+        # 스쿼트 & 카프레이즈 완료 기록 사전 조회 (날짜별 분리 집계)
+        squat_map, calf_map = _get_home_exercise_maps(db)
+
         # 1. 일자별 운동 마스터
         w_cur = db.execute(
             f"""
@@ -494,6 +553,9 @@ def api_workouts():
                 "workout_type": w_row[4],
                 "routine_name": w_row[5],
                 "fasting_blood_sugar": w_row[6],
+                "water_achieved": w_date_str[:10] in water_done_set,
+                "squat": squat_map.get(w_date_str[:10]),
+                "calf": calf_map.get(w_date_str[:10]),
                 "evaluation": w_row[7],
                 "notes": w_row[8],
                 "body_comp": {
@@ -513,13 +575,71 @@ def api_workouts():
                 "sessions": sessions,
             })
 
+        # 유산소 기록이 없는 날에 스쿼트/카프레이즈만 완료한 경우 단독 카드 추가 (전체 종목 필터 기준)
+        if sport == "all":
+            existing_dates = {str(w["date"])[:10] for w in workouts}
+            cutoff_str = params[0] if params else None
+            dow_names = ["월", "화", "수", "목", "금", "토", "일"]
+            home_dates = sorted(set(squat_map.keys()) | set(calf_map.keys()), reverse=True)
+            for h_date in home_dates:
+                if h_date in existing_dates:
+                    continue
+                if cutoff_str and h_date < cutoff_str:
+                    continue
+                sq_info = squat_map.get(h_date)
+                cf_info = calf_map.get(h_date)
+                try:
+                    d_obj = datetime.strptime(h_date, "%Y-%m-%d").date()
+                    dow_kor = dow_names[d_obj.weekday()]
+                except Exception:
+                    dow_kor = ""
+                dur_sec = int((sq_info["duration_seconds"] if sq_info else 0) + (cf_info["duration_seconds"] if cf_info else 0))
+                dur_str = f"{dur_sec // 3600}:{(dur_sec % 3600) // 60:02d}:{dur_sec % 60:02d}"
+                parts = []
+                notes_parts = []
+                if sq_info:
+                    parts.append(f"스쿼트 {sq_info['label']}")
+                    notes_parts.append(f"스쿼트 {sq_info['total_sets']}세트/{sq_info['total_reps']}회")
+                if cf_info:
+                    parts.append(f"카프레이즈 {cf_info['label']}")
+                    notes_parts.append(f"카프레이즈 {cf_info['total_sets']}세트/{cf_info['total_reps']}회")
+                workouts.append({
+                    "id": f"home-{h_date}",
+                    "date": h_date,
+                    "day_of_week": dow_kor,
+                    "time_of_day": "",
+                    "workout_type": "하체 근력 (홈트)",
+                    "routine_name": " · ".join(parts),
+                    "fasting_blood_sugar": None,
+                    "water_achieved": h_date in water_done_set,
+                    "squat": sq_info,
+                    "calf": cf_info,
+                    "evaluation": "적정 (근력 완료)",
+                    "notes": "바람길 홈트 가이드 완료 · " + " / ".join(notes_parts),
+                    "body_comp": None,
+                    "summary": {
+                        "total_distance_km": 0,
+                        "total_kcal": 0,
+                        "total_active_kcal": 0,
+                        "total_duration_str": dur_str,
+                        "session_count": 0,
+                    },
+                    "sessions": [],
+                })
+            workouts.sort(key=lambda item: str(item["date"]), reverse=True)
+
         return jsonify({"status": "success", "count": len(workouts), "workouts": workouts})
 
 
 @app.route("/api/clinical/items")
 def api_clinical_items():
-    """피검사 33개 전 항목 비교 원천 데이터"""
+    """피검사 전 항목 비교 원천 데이터 (DB 동적 일자 조회)"""
     with get_db() as db:
+        cur_dates = db.execute(
+            "SELECT DISTINCT exam_date FROM clinical_lab_items ORDER BY exam_date ASC"
+        )
+        dates = [str(r[0])[:10] for r in cur_dates.fetchall()]
+
         cur = db.execute(
             """
             SELECT exam_date, category, item_name, result_value, numeric_value, reference_range, unit, evaluation
@@ -529,11 +649,10 @@ def api_clinical_items():
         )
         rows = cur.fetchall()
 
-        dates = ["2026-02-23", "2026-04-02", "2026-05-19", "2026-08-18"]
         items_map = {}
 
         for r in rows:
-            ed = str(r[0])
+            ed = str(r[0])[:10]
             cat, name, r_val, n_val, ref, unit, eval_text = (
                 r[1], r[2], r[3], r[4], r[5], r[6], r[7]
             )
@@ -556,18 +675,18 @@ def api_clinical_items():
         })
 
 
-# 주간 운동 계획 (HEALTH_GUIDE 2026-10-18 개정 주간 배분 기준) — 요일(0=월) → 계획 항목
-# kind: cycling(자전거) / walking(걷기) / strength(하체 근력) / any(종목 무관) / rest(휴식)
+# 주간 운동 계획 (동절기 걷기 중심 주간 배분 — 자전거·하체 근력 제외) — 요일(0=월) → 계획 항목
+# kind: walking(걷기) / any(종목 무관) / rest(휴식)
 WEEKLY_PLAN = {
-    0: {"title": "자전거 성수 루프", "items": [("cycling", 40, "자전거 50~60분", False)]},
-    1: {"title": "평지 걷기 + 하체 근력", "items": [("walking", 45, "평지 걷기 60분", False), ("strength", 1, "하체 근력 20~30분", False)]},
-    2: {"title": "자전거", "items": [("cycling", 40, "자전거 50~60분", False)]},
-    3: {"title": "언덕 걷기 (1회차)", "items": [("walking", 45, "언덕 걷기 70분 이내", False)]},
-    4: {"title": "자전거 + 하체 근력", "items": [("cycling", 40, "자전거 50~60분", False), ("strength", 1, "하체 근력 20~30분", False)]},
-    5: {"title": "산책/스트레칭 (선택)", "items": [("any", 15, "가벼운 산책·스트레칭", True)]},
+    0: {"title": "평지 걷기 (모닝 산책)", "items": [("walking", 40, "평지 걷기 50~60분", False)]},
+    1: {"title": "평지 걷기 (집중 워킹)", "items": [("walking", 40, "평지 걷기 50~60분", False)]},
+    2: {"title": "언덕 걷기 (1회차)", "items": [("walking", 40, "언덕 걷기 70분 이내", False)]},
+    3: {"title": "평지 걷기 (리커버리)", "items": [("walking", 40, "평지 걷기 50~60분", False)]},
+    4: {"title": "평지 걷기 (주간 피니시)", "items": [("walking", 40, "평지 걷기 50~60분", False)]},
+    5: {"title": "완전 휴식 (또는 스트레칭)", "items": [("rest", 0, "완전 휴식", True)]},
     6: {"title": "완전 휴식 (또는 언덕 걷기 2회차)", "items": [("rest", 0, "완전 휴식", True)]},
 }
-WEEKLY_LIMITS = {"strength_min": 2, "hill_max": 2, "long_max": 1, "rest_min": 2}
+WEEKLY_LIMITS = {"hill_max": 2, "long_max": 1, "rest_min": 2}
 PLAN_START = date(2026, 10, 19)  # 개정 주간 배분 시행일(월). 이전 주는 소급 평가하지 않음
 HILL_ELEVATION_M = 100
 LONG_DAY_MIN = 120
@@ -575,8 +694,6 @@ LONG_DAY_MIN = 120
 
 def _sport_kind(sport_type: str) -> str:
     s = (sport_type or "").lower()
-    if "근력" in s or "strength" in s:
-        return "strength"
     if "자전거" in s or "cycling" in s:
         return "cycling"
     if "걷기" in s or "walking" in s or "walk" in s:
@@ -586,9 +703,10 @@ def _sport_kind(sport_type: str) -> str:
 
 @app.route("/api/weekly-plan")
 def api_weekly_plan():
-    """이번 주(월~일) 진행 현황과 남은 계획, 주간 가이드라인 준수 현황"""
+    """주간(월~일) 진행 현황과 남은 계획, 주간 가이드라인 준수 현황 (offset 지원)"""
     today = date.today()
-    monday = today - timedelta(days=today.weekday())
+    week_offset = min(0, request.args.get("offset", default=0, type=int))
+    monday = (today - timedelta(days=today.weekday())) + timedelta(weeks=week_offset)
     sunday = monday + timedelta(days=6)
 
     with get_db() as db:
@@ -603,14 +721,22 @@ def api_weekly_plan():
         )
         rows = cur.fetchall()
 
+        _ensure_water_table(db)
+        water_rows = db.execute(
+            "SELECT intake_date, is_achieved FROM water_intake WHERE intake_date >= ? AND intake_date <= ?",
+            (monday.strftime("%Y-%m-%d"), sunday.strftime("%Y-%m-%d")),
+        ).fetchall()
+        squat_map, calf_map = _get_home_exercise_maps(db, monday.strftime("%Y-%m-%d"), sunday.strftime("%Y-%m-%d"))
+    water_map = {str(r[0])[:10]: bool(r[1]) for r in water_rows}
+
     agg = {}
     for r in rows:
         d = str(r[0])[:10]
-        a = agg.setdefault(d, {"cycling": 0, "walking": 0, "other": 0, "strength": 0,
+        a = agg.setdefault(d, {"cycling": 0, "walking": 0, "other": 0,
                                "walk_elev": 0, "minutes": 0, "kcal": 0})
         kind = _sport_kind(r[1])
         mins = (r[2] or 0) / 60
-        a[kind] += 1 if kind == "strength" else mins
+        a[kind] += mins
         a["minutes"] += mins
         a["kcal"] += r[4] or 0
         if kind == "walking":
@@ -618,7 +744,8 @@ def api_weekly_plan():
 
     pre_plan = monday < PLAN_START
     days, hill_days, long_days, rest_days = [], 0, 0, 0
-    total_min = total_kcal = strength_done = 0
+    total_min = total_kcal = 0
+    water_count = 0
     next_up = None
     for i in range(7):
         d = monday + timedelta(days=i)
@@ -626,58 +753,73 @@ def api_weekly_plan():
         a = agg.get(ds)
         plan = WEEKLY_PLAN[i]
         is_past, is_today = d < today, d == today
+        w_done = water_map.get(ds, False)
+        if w_done:
+            water_count += 1
         items = []
         for kind, need, label, optional in plan["items"]:
+            label_out = label
             if kind == "rest":
                 done = a is None
+                if (is_past or is_today) and a is None:
+                    status = "rest"
+                elif (is_past or is_today) and a is not None and optional:
+                    status = "done"
+                    label_out = "언덕/산책 완료"
+                else:
+                    status = "pending"
             elif kind == "any":
                 done = bool(a) and a["minutes"] >= need
+                status = "done" if done else ("legacy" if pre_plan and is_past else ("skipped" if is_past and optional else ("missed" if is_past else ("today" if is_today else "pending"))))
             else:
                 done = bool(a) and a[kind] >= need
-            if kind == "rest":
-                status = "rest" if (is_past or is_today and a is None) else "pending"
-            elif done:
-                status = "done"
-            elif is_past:
-                status = "legacy" if pre_plan else ("skipped" if optional else "missed")
-            else:
-                status = "today" if is_today else "pending"
-            items.append({"kind": kind, "label": label, "optional": optional, "status": status})
+                if done:
+                    status = "done"
+                elif is_past:
+                    status = "legacy" if pre_plan else ("skipped" if optional else "missed")
+                else:
+                    status = "today" if is_today else "pending"
+            items.append({"kind": kind, "label": label_out, "optional": optional, "status": status})
             if status in ("pending", "today") and kind != "rest" and not optional and next_up is None:
-                next_up = {"date": ds, "label": f"{'오늘' if is_today else ds[5:]} {label}"}
+                next_up = {"date": ds, "label": f"{'오늘' if is_today else ds[5:]} {label_out}"}
         if a:
             total_min += a["minutes"]
             total_kcal += a["kcal"]
-            strength_done += a["strength"]
             if a["walk_elev"] >= HILL_ELEVATION_M:
                 hill_days += 1
             if a["minutes"] > LONG_DAY_MIN:
                 long_days += 1
-        elif is_past:
+        elif is_past or is_today:
             rest_days += 1
         days.append({
             "date": ds, "dow": ["월", "화", "수", "목", "금", "토", "일"][i],
             "is_today": is_today, "is_past": is_past, "title": plan["title"],
             "items": items,
+            "water_achieved": w_done,
+            "squat": squat_map.get(ds),
+            "calf": calf_map.get(ds),
             "actual": None if not a else {
                 "minutes": round(a["minutes"]), "kcal": round(a["kcal"]),
-                "elevation_m": round(a["walk_elev"]), "strength": a["strength"],
+                "elevation_m": round(a["walk_elev"]),
             },
         })
 
     L = WEEKLY_LIMITS
+    elapsed_days = min(7, max(1, (today - monday).days + 1))
     guards = [
-        {"key": "strength", "label": "하체 근력", "value": strength_done, "target": f"주 {L['strength_min']}회 이상",
-         "ok": strength_done >= L["strength_min"]},
         {"key": "hill", "label": "언덕 걷기(고도 100m↑)", "value": hill_days, "target": f"주 {L['hill_max']}회 이하",
          "ok": hill_days <= L["hill_max"]},
         {"key": "long", "label": "120분 초과일", "value": long_days, "target": f"주 {L['long_max']}회 이하",
          "ok": long_days <= L["long_max"]},
-        {"key": "rest", "label": "휴식일(지난 날 기준)", "value": rest_days, "target": f"주 {L['rest_min']}일 확보",
+        {"key": "rest", "label": "휴식일(누적 기준)", "value": rest_days, "target": f"주 {L['rest_min']}일 권장",
          "ok": rest_days >= L["rest_min"] or today < sunday},
+        {"key": "water", "label": "💧 물 2L+ 섭취", "value": water_count, "target": "매일 2L+ (요산 배출)",
+         "ok": water_count >= elapsed_days or (week_offset == 0 and water_map.get(today.strftime("%Y-%m-%d"), False))},
     ]
     return jsonify({
         "status": "success",
+        "week_offset": week_offset,
+        "can_next": week_offset < 0,
         "week_start": monday.strftime("%Y-%m-%d"), "week_end": sunday.strftime("%Y-%m-%d"),
         "days": days, "guards": guards, "next_up": next_up,
         "pre_plan": pre_plan, "plan_start": PLAN_START.strftime("%Y-%m-%d"),
@@ -685,6 +827,319 @@ def api_weekly_plan():
                       for i in range(7)] if pre_plan else None,
         "total_minutes": round(total_min), "total_kcal": round(total_kcal),
     })
+
+
+def _ensure_water_table(db):
+    """water_intake 테이블 존재 보장"""
+    if DB_TYPE == "mysql":
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS water_intake (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                intake_date DATE NOT NULL UNIQUE,
+                is_achieved INT DEFAULT 1,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        """)
+    else:
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS water_intake (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                intake_date DATE NOT NULL UNIQUE,
+                is_achieved INTEGER DEFAULT 1,
+                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+
+
+def _sync_water_json(db):
+    """water_intake 테이블 이력을 water_logs.json으로 동기화 (마이그레이션 시 유실 방지)"""
+    rows = db.execute("SELECT intake_date, is_achieved, updated_at FROM water_intake ORDER BY intake_date ASC").fetchall()
+    payload = {
+        str(r[0])[:10]: {
+            "is_achieved": int(r[1]),
+            "updated_at": str(r[2] or ""),
+        }
+        for r in rows
+    }
+    workspace_dir = _BASE_DIR.parent.parent
+    for folder in [_BASE_DIR, workspace_dir / "cowork" / "healthy", workspace_dir / "utils" / "healthy"]:
+        if folder.exists():
+            try:
+                with open(folder / "water_logs.json", "w", encoding="utf-8") as f:
+                    json.dump(payload, f, ensure_ascii=False, indent=2)
+            except Exception:
+                pass
+
+
+def _build_water_summary(db) -> dict:
+    """물 2L+ 섭취 현황 및 연속 일수 계산"""
+    _ensure_water_table(db)
+    today = date.today()
+    today_str = today.strftime("%Y-%m-%d")
+    monday = today - timedelta(days=today.weekday())
+    sunday = monday + timedelta(days=6)
+
+    rows = db.execute(
+        "SELECT intake_date, is_achieved FROM water_intake WHERE is_achieved = 1 ORDER BY intake_date DESC"
+    ).fetchall()
+    achieved_dates = {str(r[0])[:10] for r in rows}
+
+    # 연속 달성 일수 계산 (오늘 달성 시 오늘부터, 미달성 시 어제부터 역산)
+    streak = 0
+    cursor_d = today if today_str in achieved_dates else (today - timedelta(days=1))
+    while cursor_d.strftime("%Y-%m-%d") in achieved_dates:
+        streak += 1
+        cursor_d -= timedelta(days=1)
+
+    week_count = sum(
+        1 for d_str in achieved_dates
+        if monday.strftime("%Y-%m-%d") <= d_str <= sunday.strftime("%Y-%m-%d")
+    )
+
+    return {
+        "status": "success",
+        "today_date": today_str,
+        "today_achieved": today_str in achieved_dates,
+        "streak": streak,
+        "week_count": week_count,
+        "total_days": len(achieved_dates),
+    }
+
+
+@app.route("/api/water", methods=["GET"])
+def api_water_status():
+    """물 2L+ 섭취 상태 조회"""
+    with get_db() as db:
+        return jsonify(_build_water_summary(db))
+
+
+@app.route("/api/water/toggle", methods=["POST"])
+def api_water_toggle():
+    """특정 일자(기본 오늘) 물 2L+ 마시기 원클릭 토글"""
+    body = request.get_json(silent=True) or {}
+    target_str = str(body.get("date") or date.today().strftime("%Y-%m-%d"))[:10]
+    try:
+        datetime.strptime(target_str, "%Y-%m-%d")
+    except ValueError:
+        return jsonify({"status": "error", "message": "Invalid date format"}), 400
+
+    with get_db() as db:
+        _ensure_water_table(db)
+        row = db.execute("SELECT is_achieved FROM water_intake WHERE intake_date = ?", (target_str,)).fetchone()
+        if "achieved" in body:
+            new_val = 1 if body["achieved"] else 0
+        else:
+            new_val = 0 if (row and int(row[0]) == 1) else 1
+
+        now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        if row:
+            db.execute(
+                "UPDATE water_intake SET is_achieved = ?, updated_at = ? WHERE intake_date = ?",
+                (new_val, now_str, target_str),
+            )
+        else:
+            db.execute(
+                "INSERT INTO water_intake (intake_date, is_achieved, updated_at) VALUES (?, ?, ?)",
+                (target_str, new_val, now_str),
+            )
+        db.commit()
+        _sync_water_json(db)
+
+        res = _build_water_summary(db)
+        res["toggled_date"] = target_str
+        res["toggled_achieved"] = bool(new_val)
+        return jsonify(res)
+
+
+# ============================================================================
+# Squat Logs (스쿼트 가이드 완료 기록 DB + JSON 미러링)
+# ============================================================================
+
+def _ensure_squat_table(db):
+    """squat_logs 테이블 존재 보장"""
+    if DB_TYPE == "mysql":
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS squat_logs (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                log_date DATE NOT NULL,
+                mode VARCHAR(32) DEFAULT 'pulse',
+                sets INT DEFAULT 6,
+                reps INT DEFAULT 6,
+                total_reps INT DEFAULT 36,
+                duration_seconds INT DEFAULT 0,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+        """)
+    else:
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS squat_logs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                log_date DATE NOT NULL,
+                mode TEXT DEFAULT 'pulse',
+                sets INTEGER DEFAULT 6,
+                reps INTEGER DEFAULT 6,
+                total_reps INTEGER DEFAULT 36,
+                duration_seconds INTEGER DEFAULT 0,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+
+
+def _sync_squat_json(db):
+    """squat_logs 테이블 이력을 squat_logs.json으로 동기화 (마이그레이션 시 유실 방지)"""
+    rows = db.execute(
+        "SELECT id, log_date, mode, sets, reps, total_reps, duration_seconds, created_at "
+        "FROM squat_logs ORDER BY log_date ASC, id ASC"
+    ).fetchall()
+    payload = [
+        {
+            "id": int(r[0]),
+            "log_date": str(r[1])[:10],
+            "mode": str(r[2] or "pulse"),
+            "sets": int(r[3] or 0),
+            "reps": int(r[4] or 0),
+            "total_reps": int(r[5] or 0),
+            "duration_seconds": int(r[6] or 0),
+            "created_at": str(r[7] or ""),
+        }
+        for r in rows
+    ]
+    workspace_dir = _BASE_DIR.parent.parent
+    for folder in [_BASE_DIR, workspace_dir / "cowork" / "healthy", workspace_dir / "utils" / "healthy"]:
+        if folder.exists():
+            try:
+                with open(folder / "squat_logs.json", "w", encoding="utf-8") as f:
+                    json.dump(payload, f, ensure_ascii=False, indent=2)
+            except Exception:
+                pass
+
+
+def _get_home_exercise_maps(db, start_date: str = None, end_date: str = None):
+    """날짜별 스쿼트(mode != 'calf')와 카프레이즈(mode == 'calf') 완료 집계 딕셔너리 쌍 반환"""
+    _ensure_squat_table(db)
+    if start_date and end_date:
+        rows = db.execute(
+            "SELECT log_date, mode, sets, reps, total_reps, duration_seconds "
+            "FROM squat_logs WHERE log_date >= ? AND log_date <= ? ORDER BY id ASC",
+            (start_date, end_date),
+        ).fetchall()
+    else:
+        rows = db.execute(
+            "SELECT log_date, mode, sets, reps, total_reps, duration_seconds "
+            "FROM squat_logs ORDER BY id ASC"
+        ).fetchall()
+
+    squat_agg, calf_agg = {}, {}
+    for r in rows:
+        ds = str(r[0])[:10]
+        mode = str(r[1] or "pulse")
+        sets = int(r[2] or 0)
+        reps = int(r[3] or 0)
+        total_reps = int(r[4] or (sets * reps))
+        dur = int(r[5] or 0)
+        target_agg = calf_agg if mode == "calf" else squat_agg
+        entry = target_agg.setdefault(ds, {
+            "count": 0,
+            "total_sets": 0,
+            "total_reps": 0,
+            "duration_seconds": 0,
+            "last_mode": mode,
+            "last_sets": sets,
+            "last_reps": reps,
+        })
+        entry["count"] += 1
+        entry["total_sets"] += sets
+        entry["total_reps"] += total_reps
+        entry["duration_seconds"] += dur
+        entry["last_mode"] = mode
+        entry["last_sets"] = sets
+        entry["last_reps"] = reps
+
+    for agg in (squat_agg, calf_agg):
+        for ds, info in agg.items():
+            if info["count"] == 1:
+                info["label"] = f"{info['last_sets']}×{info['last_reps']}"
+            else:
+                info["label"] = f"{info['count']}회 · {info['total_reps']}회"
+    return squat_agg, calf_agg
+
+
+@app.route("/api/squat/logs", methods=["GET"])
+def api_squat_logs():
+    """스쿼트 완료 이력 조회"""
+    with get_db() as db:
+        _ensure_squat_table(db)
+        rows = db.execute(
+            "SELECT id, log_date, mode, sets, reps, total_reps, duration_seconds, created_at "
+            "FROM squat_logs ORDER BY log_date DESC, id DESC LIMIT 50"
+        ).fetchall()
+    return jsonify({
+        "status": "success",
+        "logs": [
+            {
+                "id": int(r[0]),
+                "log_date": str(r[1])[:10],
+                "mode": str(r[2] or "pulse"),
+                "sets": int(r[3] or 0),
+                "reps": int(r[4] or 0),
+                "total_reps": int(r[5] or 0),
+                "duration_seconds": int(r[6] or 0),
+                "created_at": str(r[7] or ""),
+            }
+            for r in rows
+        ],
+    })
+
+
+@app.route("/api/squat/complete", methods=["POST"])
+def api_squat_complete():
+    """스쿼트 가이드 완료 기록 저장"""
+    body = request.get_json(silent=True) or {}
+    target_str = str(body.get("date") or date.today().strftime("%Y-%m-%d"))[:10]
+    try:
+        datetime.strptime(target_str, "%Y-%m-%d")
+    except ValueError:
+        return jsonify({"status": "error", "message": "Invalid date format"}), 400
+
+    mode = str(body.get("mode") or "pulse")[:32]
+    sets = max(1, int(body.get("sets") or 6))
+    reps = max(1, int(body.get("reps") or 6))
+    total_reps = max(1, int(body.get("total_reps") or (sets * reps)))
+    duration_seconds = max(0, int(body.get("duration_seconds") or 0))
+    now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    with get_db() as db:
+        _ensure_squat_table(db)
+        cur = db.execute(
+            "INSERT INTO squat_logs (log_date, mode, sets, reps, total_reps, duration_seconds, created_at) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?)",
+            (target_str, mode, sets, reps, total_reps, duration_seconds, now_str),
+        )
+        new_id = cur.lastrowid
+        db.commit()
+        _sync_squat_json(db)
+
+    return jsonify({
+        "status": "success",
+        "id": new_id,
+        "log_date": target_str,
+        "mode": mode,
+        "sets": sets,
+        "reps": reps,
+        "total_reps": total_reps,
+        "duration_seconds": duration_seconds,
+    })
+
+
+@app.route("/api/squat/<int:log_id>", methods=["DELETE"])
+def api_squat_delete(log_id: int):
+    """스쿼트 완료 기록 취소(삭제)"""
+    with get_db() as db:
+        _ensure_squat_table(db)
+        db.execute("DELETE FROM squat_logs WHERE id = ?", (log_id,))
+        db.commit()
+        _sync_squat_json(db)
+    return jsonify({"status": "success", "deleted_id": log_id})
 
 
 
