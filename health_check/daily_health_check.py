@@ -53,7 +53,7 @@ AP_TARGETS = [
     },
     {
         "name": "Jonathan's Coffee House (트레이딩 시스템)",
-        "local_url": "http://127.0.0.1:5000",
+        "local_url": "http://127.0.0.1:5002",
         "external_urls": [
             "https://trade.snowball.pe.kr",
             "https://trade.snowball1566.com"
@@ -61,7 +61,7 @@ AP_TARGETS = [
         "start_script": os.path.join(PROJECT_ROOT, "trade", "coffee_house_start.sh"),
         "working_dir": os.path.join(PROJECT_ROOT, "trade"),
         "tunnel_unit": "cloudflared-trade",
-        "tunnel_cmd": f"cloudflared tunnel run --url http://127.0.0.1:5000 10d06dea-316c-452d-97a0-6d89a1adb223 > '{os.path.join(PROJECT_ROOT, 'trade', 'cloudflared_trade.log')}' 2>&1"
+        "tunnel_cmd": f"cloudflared tunnel run --url http://127.0.0.1:5002 10d06dea-316c-452d-97a0-6d89a1adb223 > '{os.path.join(PROJECT_ROOT, 'trade', 'cloudflared_trade.log')}' 2>&1"
     },
     {
         "name": "infosd (정보보호공시)",
